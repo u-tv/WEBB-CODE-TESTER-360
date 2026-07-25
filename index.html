@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WEBB CODE TESTER 360 PREMIUM</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<title>WEBB CODE TESTER 360 PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-css.min.js"></script>
@@ -13,381 +13,323 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jshint/2.13.6/jshint.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/csslint/1.0.5/csslint.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/htmlhint/1.1.4/htmlhint.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsonlint@1.6.3/web/jsonlint.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root {
-  --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-tertiary: #1a1a2e;
-  --bg-card: #16162a; --bg-hover: #1e1e3a; --border-color: #2a2a4a;
-  --accent-primary: #00d4ff; --accent-secondary: #7c3aed;
-  --accent-success: #10b981; --accent-warning: #f59e0b;
-  --accent-danger: #ef4444; --accent-info: #3b82f6;
-  --text-primary: #e2e8f0; --text-secondary: #94a3b8; --text-muted: #64748b;
-  --gradient-1: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
-  --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.15);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+:root{--bg:#050508;--bg2:#0d0d14;--bg3:#141420;--card:#1a1a2e;--border:#2a2a45;--accent:#00d4ff;--accent2:#7c3aed;--success:#00e676;--warn:#ffab00;--danger:#ff5252;--info:#448aff;--text:#e8eaf6;--text2:#9fa8da;--text3:#5c6bc0;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Inter',sans-serif;}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);}
+
+/* App Shell */
+.app{height:100vh;display:flex;flex-direction:column;position:relative;}
+
+/* Header */
+.app-header{height:56px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0;z-index:100;}
+.app-logo{font-size:16px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.app-logo span{font-size:9px;display:block;color:var(--text3);letter-spacing:2px;-webkit-text-fill-color:var(--text3);font-weight:600;}
+.header-actions{display:flex;gap:8px;}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:.2s;}
+.icon-btn:active{transform:scale(.92);background:var(--accent);color:#000;}
+
+/* Main Content Area */
+.app-body{flex:1;overflow:hidden;position:relative;}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;padding:12px;padding-bottom:80px;}
+.screen.active{display:block;}
+.screen::-webkit-scrollbar{width:4px;}
+.screen::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
+
+/* Editor Screen */
+.editor-wrapper{height:100%;display:flex;flex-direction:column;border-radius:16px;border:1px solid var(--border);overflow:hidden;background:var(--bg2);}
+.editor-tabs{display:flex;background:var(--bg3);border-bottom:1px solid var(--border);overflow-x:auto;gap:2px;padding:4px;}
+.editor-tab{padding:8px 14px;border-radius:10px;font-size:12px;font-weight:600;color:var(--text3);cursor:pointer;white-space:nowrap;transition:.2s;border:1px solid transparent;}
+.editor-tab.active{background:var(--card);color:var(--accent);border-color:var(--border);}
+.editor-tab .close{margin-left:6px;font-size:14px;opacity:.5;}
+.editor-tab .close:active{opacity:1;color:var(--danger);}
+#monaco-editor{flex:1;min-height:0;}
+.editor-toolbar{display:flex;gap:8px;padding:8px;background:var(--bg3);border-top:1px solid var(--border);overflow-x:auto;}
+.toolbar-btn{padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s;display:flex;align-items:center;gap:6px;}
+.toolbar-btn:active{transform:scale(.95);}
+.toolbar-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;}
+.toolbar-btn.success{background:var(--success);color:#000;border:none;}
+.toolbar-btn.danger{background:var(--danger);color:#fff;border:none;}
+
+/* Analysis Screen */
+.score-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden;}
+.score-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(0,212,255,.08),transparent 60%);pointer-events:none;}
+.score-ring{width:140px;height:140px;margin:0 auto;position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring-bg{fill:none;stroke:var(--border);stroke-width:10;}
+.score-ring-progress{fill:none;stroke:url(#grad1);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);}
+.score-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:36px;font-weight:800;color:var(--accent);font-family:'JetBrains Mono',monospace;}
+.score-label{font-size:13px;font-weight:600;color:var(--text2);margin-top:8px;}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.stat-chip{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center;}
+.stat-chip .val{font-size:20px;font-weight:800;color:var(--accent);font-family:'JetBrains Mono',monospace;}
+.stat-chip .lbl{font-size:9px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:1px;}
+
+.section-title{font-size:13px;font-weight:700;color:var(--text2);margin:16px 0 10px;display:flex;align-items:center;gap:8px;}
+
+/* Issue Cards */
+.issue-list{display:flex;flex-direction:column;gap:8px;}
+.issue-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start;animation:slideUp .3s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.issue-card.error{border-left:3px solid var(--danger);}
+.issue-card.warn{border-left:3px solid var(--warn);}
+.issue-card.info{border-left:3px solid var(--info);}
+.issue-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;font-weight:700;}
+.issue-icon.error{background:rgba(255,82,82,.15);color:var(--danger);}
+.issue-icon.warn{background:rgba(255,171,0,.15);color:var(--warn);}
+.issue-icon.info{background:rgba(68,138,255,.15);color:var(--info);}
+.issue-body{flex:1;min-width:0;}
+.issue-msg{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;word-break:break-word;}
+.issue-meta{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;}
+.fix-btn{padding:6px 12px;border-radius:8px;border:1px solid var(--success);background:rgba(0,230,118,.1);color:var(--success);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.fix-btn:active{background:var(--success);color:#000;}
+
+/* Tools Grid */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 8px;text-align:center;cursor:pointer;transition:.2s;}
+.tool-card:active{transform:scale(.95);background:var(--bg3);border-color:var(--accent);}
+.tool-card .emoji{font-size:28px;margin-bottom:6px;display:block;}
+.tool-card .name{font-size:11px;font-weight:600;color:var(--text2);}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);z-index:1000;display:none;align-items:flex-end;justify-content:center;}
+.modal-overlay.active{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:24px 24px 0 0;width:100%;max-height:85vh;display:flex;flex-direction:column;animation:modalUp .3s ease;}
+@keyframes modalUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.modal-header{padding:20px 20px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.modal-title{font-size:16px;font-weight:700;}
+.modal-close{width:32px;height:32px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;}
+.modal-body{padding:16px 20px;overflow-y:auto;flex:1;}
+.modal-footer{padding:12px 20px 24px;border-top:1px solid var(--border);display:flex;gap:10px;}
+
+/* Inputs */
+.inp{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;outline:none;transition:.2s;font-family:'JetBrains Mono',monospace;}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,255,.1);}
+textarea.inp{min-height:120px;resize:vertical;}
+.inp-label{display:block;font-size:12px;font-weight:600;color:var(--text3);margin-bottom:6px;}
+
+/* Buttons */
+.btn{width:100%;padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;transition:.2s;}
+.btn:active{transform:scale(.98);}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;}
+.btn-success{background:var(--success);color:#000;border:none;}
+.btn-danger{background:var(--danger);color:#fff;border:none;}
+
+/* Console */
+.console-drawer{position:fixed;bottom:64px;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);height:0;overflow:hidden;transition:height .3s ease;z-index:90;display:flex;flex-direction:column;}
+.console-drawer.open{height:40vh;}
+.console-header{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--border);background:var(--bg3);}
+.console-header span{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;}
+.console-body{flex:1;overflow-y:auto;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;}
+.console-line{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.03);}
+.console-line.err{color:var(--danger);}
+.console-line.warn{color:var(--warn);}
+.console-line.ok{color:var(--success);}
+.console-line.info{color:var(--info);}
+
+/* Preview */
+.preview-frame{width:100%;height:60vh;border:none;border-radius:16px;background:#fff;}
+
+/* Toast */
+.toast-container{position:fixed;top:70px;left:16px;right:16px;z-index:2000;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.toast{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.5);animation:toastIn .3s ease;pointer-events:auto;}
+@keyframes toastIn{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.toast.ok{border-color:var(--success);}
+.toast.err{border-color:var(--danger);}
+
+/* Bottom Nav */
+.bottom-nav{height:64px;background:var(--bg2);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;position:relative;z-index:100;flex-shrink:0;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;cursor:pointer;transition:.2s;color:var(--text3);border:none;background:none;}
+.nav-item.active{color:var(--accent);}
+.nav-item .icon{font-size:22px;}
+.nav-item .label{font-size:10px;font-weight:600;}
+
+/* Responsive */
+@media(min-width:768px){
+  .app{max-width:480px;margin:0 auto;border-left:1px solid var(--border);border-right:1px solid var(--border);}
+  body{background:#000;}
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); overflow: hidden; height: 100vh; }
-.bg-animation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; }
-.bg-animation::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 20% 80%, rgba(0,212,255,0.03) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(124,58,237,0.03) 0%, transparent 50%), radial-gradient(circle at 50% 50%, rgba(16,185,129,0.02) 0%, transparent 50%); animation: bgFloat 20s ease-in-out infinite; }
-@keyframes bgFloat { 0%,100% { transform: translate(0,0) rotate(0deg); } 33% { transform: translate(30px,-30px) rotate(1deg); } 66% { transform: translate(-20px,20px) rotate(-1deg); } }
-.grid-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px); background-size: 50px 50px; z-index: 1; pointer-events: none; }
-.app-container { position: relative; z-index: 2; display: flex; height: 100vh; }
-.sidebar { width: 280px; background: var(--bg-secondary); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
-.sidebar::-webkit-scrollbar { width: 4px; }
-.sidebar::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 2px; }
-.logo-section { padding: 24px 20px; border-bottom: 1px solid var(--border-color); text-align: center; }
-.logo { font-size: 22px; font-weight: 900; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.5px; }
-.logo-sub { font-size: 10px; color: var(--text-muted); margin-top: 4px; letter-spacing: 3px; text-transform: uppercase; }
-.nav-section { padding: 16px 12px; }
-.nav-title { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; padding-left: 12px; }
-.nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; margin-bottom: 4px; font-size: 13px; font-weight: 500; color: var(--text-secondary); border: 1px solid transparent; }
-.nav-item:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-color); }
-.nav-item.active { background: linear-gradient(135deg, rgba(0,212,255,0.1) 0%, rgba(124,58,237,0.1) 100%); color: var(--accent-primary); border-color: rgba(0,212,255,0.2); box-shadow: 0 0 20px rgba(0,212,255,0.05); }
-.nav-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-.nav-badge { margin-left: auto; font-size: 9px; padding: 2px 6px; border-radius: 4px; background: var(--accent-primary); color: var(--bg-primary); font-weight: 700; }
-.main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-.top-bar { height: 60px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
-.top-bar-left { display: flex; align-items: center; gap: 16px; }
-.page-title { font-size: 18px; font-weight: 700; color: var(--text-primary); }
-.page-desc { font-size: 12px; color: var(--text-muted); }
-.top-bar-right { display: flex; align-items: center; gap: 10px; }
-.btn { padding: 8px 18px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px; }
-.btn:hover { background: var(--bg-hover); border-color: var(--accent-primary); transform: translateY(-1px); box-shadow: var(--shadow-glow); }
-.btn-primary { background: var(--gradient-1); border: none; color: white; }
-.btn-primary:hover { box-shadow: 0 0 30px rgba(0,212,255,0.3); }
-.btn-success { background: linear-gradient(135deg, #10b981, #059669); border: none; color: white; }
-.btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); border: none; color: white; }
-.content-area { flex: 1; display: flex; overflow: hidden; }
-.editor-panel { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.editor-tabs { display: flex; background: var(--bg-tertiary); border-bottom: 1px solid var(--border-color); overflow-x: auto; }
-.editor-tab { padding: 10px 20px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.3s ease; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
-.editor-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
-.editor-tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); background: var(--bg-card); }
-.tab-close { font-size: 14px; opacity: 0.5; transition: opacity 0.2s; }
-.tab-close:hover { opacity: 1; color: var(--accent-danger); }
-.editor-container { flex: 1; position: relative; }
-#monaco-editor { width: 100%; height: 100%; }
-.right-panel { width: 380px; background: var(--bg-secondary); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; overflow: hidden; }
-.panel-tabs { display: flex; background: var(--bg-tertiary); border-bottom: 1px solid var(--border-color); }
-.panel-tab { flex: 1; padding: 12px; font-size: 11px; font-weight: 700; text-align: center; color: var(--text-muted); cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s ease; border-bottom: 2px solid transparent; }
-.panel-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
-.panel-tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); background: var(--bg-card); }
-.panel-content { flex: 1; overflow-y: auto; padding: 16px; }
-.panel-content::-webkit-scrollbar { width: 6px; }
-.panel-content::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
-.panel-content::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
-.card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-bottom: 16px; transition: all 0.3s ease; }
-.card:hover { border-color: rgba(0,212,255,0.2); box-shadow: var(--shadow-card); }
-.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.card-title { font-size: 13px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
-.card-value { font-size: 24px; font-weight: 800; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.issue-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px; border-radius: 8px; margin-bottom: 8px; background: rgba(239,68,68,0.05); border: 1px solid rgba(239,68,68,0.1); transition: all 0.3s ease; }
-.issue-item:hover { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.2); }
-.issue-item.warning { background: rgba(245,158,11,0.05); border-color: rgba(245,158,11,0.1); }
-.issue-item.warning:hover { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.2); }
-.issue-item.info { background: rgba(59,130,246,0.05); border-color: rgba(59,130,246,0.1); }
-.issue-icon { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
-.issue-icon.error { background: rgba(239,68,68,0.2); color: var(--accent-danger); }
-.issue-icon.warning { background: rgba(245,158,11,0.2); color: var(--accent-warning); }
-.issue-icon.info { background: rgba(59,130,246,0.2); color: var(--accent-info); }
-.issue-content { flex: 1; }
-.issue-message { font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
-.issue-line { font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
-.issue-fix-btn { padding: 4px 10px; font-size: 10px; border-radius: 4px; border: 1px solid var(--accent-success); background: rgba(16,185,129,0.1); color: var(--accent-success); cursor: pointer; font-weight: 600; transition: all 0.2s; white-space: nowrap; }
-.issue-fix-btn:hover { background: var(--accent-success); color: white; }
-.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-.stat-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px; text-align: center; transition: all 0.3s ease; }
-.stat-box:hover { transform: translateY(-2px); border-color: var(--accent-primary); }
-.stat-value { font-size: 20px; font-weight: 800; color: var(--accent-primary); font-family: 'JetBrains Mono', monospace; }
-.stat-label { font-size: 10px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-.score-ring { width: 120px; height: 120px; margin: 0 auto 16px; position: relative; }
-.score-ring svg { transform: rotate(-90deg); }
-.score-ring-bg { fill: none; stroke: var(--border-color); stroke-width: 8; }
-.score-ring-progress { fill: none; stroke: url(#scoreGradient); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
-.score-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 28px; font-weight: 800; color: var(--accent-primary); font-family: 'JetBrains Mono', monospace; }
-.score-label { text-align: center; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
-.tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.tool-btn { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.3s ease; color: var(--text-secondary); }
-.tool-btn:hover { background: var(--bg-hover); border-color: var(--accent-primary); color: var(--text-primary); transform: translateY(-2px); box-shadow: var(--shadow-glow); }
-.tool-btn .tool-icon { font-size: 24px; margin-bottom: 6px; display: block; }
-.tool-btn .tool-name { font-size: 11px; font-weight: 600; }
-.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
-.modal-overlay.active { display: flex; }
-.modal { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 700px; max-height: 85vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-card); animation: modalIn 0.3s ease; }
-@keyframes modalIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-.modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
-.modal-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
-.modal-close { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
-.modal-close:hover { background: var(--accent-danger); color: white; border-color: var(--accent-danger); }
-.modal-body { padding: 24px; overflow-y: auto; flex: 1; }
-.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 10px; }
-.input-group { margin-bottom: 16px; }
-.input-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-.input-field { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 13px; transition: all 0.3s ease; }
-.input-field:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(0,212,255,0.1); }
-textarea.input-field { min-height: 120px; resize: vertical; }
-select.input-field { cursor: pointer; }
-.preview-panel { flex: 1; display: none; flex-direction: column; }
-.preview-panel.active { display: flex; }
-.preview-toolbar { height: 40px; background: var(--bg-tertiary); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 16px; gap: 10px; }
-.preview-frame { flex: 1; border: none; background: white; }
-.console-panel { height: 200px; background: var(--bg-primary); border-top: 1px solid var(--border-color); display: none; flex-direction: column; }
-.console-panel.active { display: flex; }
-.console-header { height: 32px; background: var(--bg-tertiary); display: flex; align-items: center; padding: 0 16px; justify-content: space-between; }
-.console-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-.console-clear { font-size: 10px; color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
-.console-clear:hover { color: var(--accent-danger); }
-.console-output { flex: 1; overflow-y: auto; padding: 10px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; }
-.console-line { margin-bottom: 4px; padding: 4px 8px; border-radius: 4px; }
-.console-line.log { color: var(--text-secondary); }
-.console-line.error { color: var(--accent-danger); background: rgba(239,68,68,0.05); }
-.console-line.warn { color: var(--accent-warning); background: rgba(245,158,11,0.05); }
-.console-line.info { color: var(--accent-info); }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
-.pulse { animation: pulse 2s ease-in-out infinite; }
-@keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
-.slide-in { animation: slideIn 0.3s ease; }
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
-.status-bar { height: 28px; background: var(--bg-tertiary); border-top: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 16px; font-size: 11px; color: var(--text-muted); gap: 20px; }
-.status-item { display: flex; align-items: center; gap: 6px; }
-.status-indicator { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-success); animation: pulse 2s infinite; }
-.toast-container { position: fixed; bottom: 40px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; }
-.toast { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-card); animation: toastIn 0.3s ease; min-width: 280px; }
-@keyframes toastIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
-.toast.success { border-color: var(--accent-success); }
-.toast.error { border-color: var(--accent-danger); }
-.toast-icon { font-size: 18px; }
-.toast-message { font-size: 13px; font-weight: 500; }
-.chart-container { position: relative; height: 200px; margin: 16px 0; }
-.empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
-.empty-state-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
-.empty-state-text { font-size: 14px; font-weight: 500; }
-.section-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-color), transparent); margin: 20px 0; }
-.quick-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-.quick-action { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-.quick-action:hover { background: var(--bg-hover); color: var(--accent-primary); border-color: var(--accent-primary); }
-@media (max-width: 1200px) { .right-panel { width: 320px; } }
-@media (max-width: 900px) { .sidebar { width: 60px; } .logo-section { padding: 16px 8px; } .logo { font-size: 14px; } .logo-sub, .nav-title, .nav-item span:not(.nav-icon) { display: none; } .nav-item { justify-content: center; padding: 12px; } .right-panel { display: none; } }
+
+/* Animations */
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+.pulse{animation:pulse 2s infinite;}
+
+/* Empty State */
+.empty{text-align:center;padding:40px 20px;color:var(--text3);}
+.empty .icon{font-size:48px;margin-bottom:12px;opacity:.4;}
+.empty .txt{font-size:14px;font-weight:500;}
+
+/* Diff */
+.diff-line{padding:3px 8px;font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:4px;margin-bottom:2px;}
+.diff-add{background:rgba(0,230,118,.08);color:var(--success);}
+.diff-del{background:rgba(255,82,82,.08);color:var(--danger);}
+.diff-eq{color:var(--text3);}
+
+/* QR Output */
+#qrOutput canvas,#qrOutput img{margin:0 auto;display:block;border-radius:12px;}
+
+/* Feature badge */
+.badge{display:inline-flex;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;margin:2px;}
+.badge.new{background:rgba(0,212,255,.12);color:var(--accent);}
+.badge.hot{background:rgba(255,82,82,.12);color:var(--danger);}
 </style>
 </head>
 <body>
-<div class="bg-animation"></div>
-<div class="grid-overlay"></div>
-<div class="app-container">
-<aside class="sidebar">
-<div class="logo-section">
-<div class="logo">WEBB CODE TESTER</div>
-<div class="logo-sub">360 PREMIUM EDITION</div>
-</div>
-<div class="nav-section">
-<div class="nav-title">Core Tools</div>
-<div class="nav-item active" data-tool="editor"><span class="nav-icon">&#128187;</span><span>Smart Editor</span><span class="nav-badge">AI</span></div>
-<div class="nav-item" data-tool="analyzer"><span class="nav-icon">&#128269;</span><span>Code Analyzer</span></div>
-<div class="nav-item" data-tool="fixer"><span class="nav-icon">&#128295;</span><span>Auto Fixer</span></div>
-<div class="nav-item" data-tool="formatter"><span class="nav-icon">&#10024;</span><span>Formatter</span></div>
-<div class="nav-item" data-tool="preview"><span class="nav-icon">&#128065;</span><span>Live Preview</span></div>
-</div>
-<div class="nav-section">
-<div class="nav-title">Converters</div>
-<div class="nav-item" data-tool="htmljsx"><span class="nav-icon">&#128260;</span><span>HTML &harr; JSX</span></div>
-<div class="nav-item" data-tool="cssjs"><span class="nav-icon">&#127912;</span><span>CSS &harr; JS</span></div>
-<div class="nav-item" data-tool="jsonyaml"><span class="nav-icon">&#128203;</span><span>JSON &harr; YAML</span></div>
-<div class="nav-item" data-tool="csvjson"><span class="nav-icon">&#128202;</span><span>CSV &harr; JSON</span></div>
-</div>
-<div class="nav-section">
-<div class="nav-title">Generators</div>
-<div class="nav-item" data-tool="password"><span class="nav-icon">&#128272;</span><span>Password Gen</span></div>
-<div class="nav-item" data-tool="qr"><span class="nav-icon">&#128241;</span><span>QR Code</span></div>
-<div class="nav-item" data-tool="lorem"><span class="nav-icon">&#128221;</span><span>Lorem Ipsum</span></div>
-<div class="nav-item" data-tool="hash"><span class="nav-icon">#&#65039;</span><span>Hash Gen</span></div>
-</div>
-<div class="nav-section">
-<div class="nav-title">Utilities</div>
-<div class="nav-item" data-tool="regex"><span class="nav-icon">&#128296;</span><span>Regex Tester</span></div>
-<div class="nav-item" data-tool="base64"><span class="nav-icon">&#128290;</span><span>Base64</span></div>
-<div class="nav-item" data-tool="jwt"><span class="nav-icon">&#128273;</span><span>JWT Decoder</span></div>
-<div class="nav-item" data-tool="diff"><span class="nav-icon">&#9878;</span><span>Diff Compare</span></div>
-</div>
-<div class="nav-section">
-<div class="nav-title">Security &amp; SEO</div>
-<div class="nav-item" data-tool="security"><span class="nav-icon">&#128737;</span><span>Security Scan</span></div>
-<div class="nav-item" data-tool="seo"><span class="nav-icon">&#128200;</span><span>SEO Analyzer</span></div>
-<div class="nav-item" data-tool="a11y"><span class="nav-icon">&#9855;</span><span>Accessibility</span></div>
-</div>
-</aside>
+<div class="app">
+  <header class="app-header">
+    <div class="app-logo">WEBB CODE TESTER<span>360 PRO EDITION</span></div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="app.newFile()" title="New">+</button>
+      <button class="icon-btn" onclick="app.openFile()" title="Open">&#128194;</button>
+      <button class="icon-btn" onclick="app.saveFile()" title="Save">&#128190;</button>
+    </div>
+  </header>
 
-<main class="main-content">
-<div class="top-bar">
-<div class="top-bar-left">
-<div>
-<div class="page-title" id="pageTitle">Smart Editor</div>
-<div class="page-desc" id="pageDesc">Advanced multi-language code editor with real-time analysis</div>
-</div>
-</div>
-<div class="top-bar-right">
-<button class="btn" onclick="app.newFile()">&#128196; New</button>
-<button class="btn" onclick="app.openFile()">&#128450; Open</button>
-<button class="btn btn-primary" onclick="app.saveFile()">&#128190; Save</button>
-<button class="btn btn-success" onclick="app.runCode()">&#9654; Run</button>
-<button class="btn" onclick="app.toggleConsole()">&#128223; Console</button>
-</div>
-</div>
+  <div class="app-body">
+    <!-- Screen: Editor -->
+    <div class="screen active" id="scr-editor">
+      <div class="editor-wrapper">
+        <div class="editor-tabs" id="editorTabs">
+          <div class="editor-tab active" data-file="main" onclick="app.switchTab('main')">main.js<span class="close" onclick="app.closeTab(event,'main')">&times;</span></div>
+        </div>
+        <div id="monaco-editor"></div>
+        <div class="editor-toolbar">
+          <button class="toolbar-btn primary" onclick="app.runCode()">&#9654; Run</button>
+          <button class="toolbar-btn success" onclick="app.autoFixAll()">&#128295; Auto Fix</button>
+          <button class="toolbar-btn" onclick="app.beautifyCode()">&#10024; Beautify</button>
+          <button class="toolbar-btn" onclick="app.minifyCode()">&#128230; Minify</button>
+          <button class="toolbar-btn" onclick="app.toggleConsole()">&#128223; Console</button>
+          <button class="toolbar-btn" onclick="app.togglePreview()">&#128065; Preview</button>
+        </div>
+      </div>
+    </div>
 
-<div class="content-area">
-<div class="editor-panel" id="editorPanel">
-<div class="editor-tabs" id="editorTabs">
-<div class="editor-tab active" data-file="main"><span>main.js</span><span class="tab-close" onclick="app.closeTab(event, 'main')">&times;</span></div>
-</div>
-<div class="editor-container"><div id="monaco-editor"></div></div>
-</div>
+    <!-- Screen: Analysis -->
+    <div class="screen" id="scr-analysis">
+      <div class="score-card">
+        <svg width="0" height="0"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#00d4ff"/><stop offset="100%" style="stop-color:#7c3aed"/></linearGradient></defs></svg>
+        <div class="score-ring">
+          <svg width="140" height="140" viewBox="0 0 140 140"><circle class="score-ring-bg" cx="70" cy="70" r="60"/><circle class="score-ring-progress" id="scoreRing" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="377"/></svg>
+          <div class="score-text" id="scoreVal">--</div>
+        </div>
+        <div class="score-label" id="scoreLbl">Analyzing...</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-chip"><div class="val" id="st-lines">0</div><div class="lbl">Lines</div></div>
+        <div class="stat-chip"><div class="val" id="st-chars">0</div><div class="lbl">Chars</div></div>
+        <div class="stat-chip"><div class="val" id="st-funcs">0</div><div class="lbl">Functions</div></div>
+        <div class="stat-chip"><div class="val" id="st-issues">0</div><div class="lbl">Issues</div></div>
+      </div>
+      <div class="section-title">&#128200; Issues Found</div>
+      <div class="issue-list" id="issueList">
+        <div class="empty"><div class="icon">&#9989;</div><div class="txt">No issues! Code is clean.</div></div>
+      </div>
+      <div class="section-title">&#127919; Recommendations</div>
+      <div id="recommendations" style="font-size:13px;color:var(--text2);line-height:1.8;"></div>
+      <div class="section-title">&#128202; Complexity</div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;"><canvas id="complexChart" height="180"></canvas></div>
+    </div>
 
-<div class="preview-panel" id="previewPanel">
-<div class="preview-toolbar">
-<span style="font-size:12px;font-weight:600;color:var(--text-muted)">Live Preview</span>
-<button class="btn" style="padding:4px 10px;font-size:11px" onclick="app.refreshPreview()">&#128260; Refresh</button>
-<button class="btn" style="padding:4px 10px;font-size:11px" onclick="app.openPreviewNewTab()">&#8599; Open</button>
-</div>
-<iframe class="preview-frame" id="previewFrame"></iframe>
-</div>
+    <!-- Screen: Tools -->
+    <div class="screen" id="scr-tools">
+      <div class="section-title">&#128295; Code Tools</div>
+      <div class="tools-grid">
+        <div class="tool-card" onclick="app.showConverter('htmljsx')"><span class="emoji">&#128260;</span><div class="name">HTML JSX</div></div>
+        <div class="tool-card" onclick="app.showConverter('cssjs')"><span class="emoji">&#127912;</span><div class="name">CSS JS</div></div>
+        <div class="tool-card" onclick="app.showConverter('jsonyaml')"><span class="emoji">&#128203;</span><div class="name">JSON YAML</div></div>
+        <div class="tool-card" onclick="app.showConverter('csvjson')"><span class="emoji">&#128202;</span><div class="name">CSV JSON</div></div>
+        <div class="tool-card" onclick="app.showTool('password')"><span class="emoji">&#128272;</span><div class="name">Password</div></div>
+        <div class="tool-card" onclick="app.showTool('qr')"><span class="emoji">&#128241;</span><div class="name">QR Code</div></div>
+        <div class="tool-card" onclick="app.showTool('lorem')"><span class="emoji">&#128221;</span><div class="name">Lorem</div></div>
+        <div class="tool-card" onclick="app.showTool('hash')"><span class="emoji">#&#65039;</span><div class="name">Hash</div></div>
+        <div class="tool-card" onclick="app.showTool('regex')"><span class="emoji">&#128296;</span><div class="name">Regex</div></div>
+        <div class="tool-card" onclick="app.showTool('base64')"><span class="emoji">&#128290;</span><div class="name">Base64</div></div>
+        <div class="tool-card" onclick="app.showTool('jwt')"><span class="emoji">&#128273;</span><div class="name">JWT</div></div>
+        <div class="tool-card" onclick="app.showTool('diff')"><span class="emoji">&#9878;</span><div class="name">Diff</div></div>
+      </div>
+      <div class="section-title">&#9881;&#65039; Editor Actions</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-success" onclick="app.autoFixAll()">&#128295; MASTER AUTO FIX ALL ISSUES</button>
+        <button class="btn" onclick="app.beautifyCode()">&#10024; Beautify Code</button>
+        <button class="btn" onclick="app.minifyCode()">&#128230; Minify Code</button>
+        <button class="btn" onclick="app.addJSDoc()">&#128172; Add Documentation</button>
+        <button class="btn" onclick="app.removeComments()">&#129529; Remove Comments</button>
+        <button class="btn" onclick="app.sortLines()">&#128203; Sort Lines</button>
+        <button class="btn" onclick="app.removeDuplicates()">&#127919; Remove Duplicates</button>
+        <button class="btn" onclick="app.escapeString()">&#128274; Escape String</button>
+        <button class="btn" onclick="app.unescapeString()">&#128275; Unescape String</button>
+        <button class="btn" onclick="app.extractUrls()">&#128279; Extract URLs</button>
+      </div>
+    </div>
 
-<div class="right-panel" id="rightPanel">
-<div class="panel-tabs">
-<div class="panel-tab active" data-panel="analysis">Analysis</div>
-<div class="panel-tab" data-panel="issues">Issues</div>
-<div class="panel-tab" data-panel="tools">Tools</div>
-<div class="panel-tab" data-panel="stats">Stats</div>
-</div>
-<div class="panel-content" id="panelContent">
-<div id="analysisPanel" class="panel-section">
-<div class="score-ring">
-<svg width="120" height="120" viewBox="0 0 120 120">
-<defs><linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#00d4ff"/><stop offset="100%" style="stop-color:#7c3aed"/></linearGradient></defs>
-<circle class="score-ring-bg" cx="60" cy="60" r="52"/>
-<circle class="score-ring-progress" id="scoreProgress" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
-</svg>
-<div class="score-text" id="scoreText">--</div>
-</div>
-<div class="score-label" id="scoreLabel">Code Quality Score</div>
-<div class="section-divider"></div>
-<div class="stats-grid">
-<div class="stat-box"><div class="stat-value" id="statLines">0</div><div class="stat-label">Lines</div></div>
-<div class="stat-box"><div class="stat-value" id="statChars">0</div><div class="stat-label">Characters</div></div>
-<div class="stat-box"><div class="stat-value" id="statFunctions">0</div><div class="stat-label">Functions</div></div>
-<div class="stat-box"><div class="stat-value" id="statComplexity">0</div><div class="stat-label">Complexity</div></div>
-</div>
-<div class="card"><div class="card-header"><div class="card-title">&#128202; Complexity Analysis</div></div><div class="chart-container"><canvas id="complexityChart"></canvas></div></div>
-<div class="card"><div class="card-header"><div class="card-title">&#127919; Recommendations</div></div><div id="recommendations"></div></div>
-</div>
+    <!-- Screen: Preview -->
+    <div class="screen" id="scr-preview">
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button class="toolbar-btn primary" style="flex:1;" onclick="app.refreshPreview()">&#128260; Refresh</button>
+        <button class="toolbar-btn" style="flex:1;" onclick="app.openPreviewTab()">&#8599; Open Tab</button>
+      </div>
+      <iframe class="preview-frame" id="previewFrame"></iframe>
+    </div>
+  </div>
 
-<div id="issuesPanel" class="panel-section" style="display:none">
-<div class="quick-actions">
-<button class="quick-action" onclick="app.fixAllIssues()">&#128295; Fix All</button>
-<button class="quick-action" onclick="app.clearIssues()">&#128465; Clear</button>
-</div>
-<div id="issuesList">
-<div class="empty-state"><div class="empty-state-icon">&#9989;</div><div class="empty-state-text">No issues found! Your code looks clean.</div></div>
-</div>
-</div>
+  <!-- Console Drawer -->
+  <div class="console-drawer" id="consoleDrawer">
+    <div class="console-header"><span>&#128187; Console</span><span style="cursor:pointer;color:var(--danger);" onclick="app.clearConsole()">Clear</span></div>
+    <div class="console-body" id="consoleBody"></div>
+  </div>
 
-<div id="toolsPanel" class="panel-section" style="display:none">
-<div class="tools-grid">
-<div class="tool-btn" onclick="app.minifyCode()"><span class="tool-icon">&#128230;</span><span class="tool-name">Minify</span></div>
-<div class="tool-btn" onclick="app.beautifyCode()"><span class="tool-icon">&#10024;</span><span class="tool-name">Beautify</span></div>
-<div class="tool-btn" onclick="app.addComments()"><span class="tool-icon">&#128172;</span><span class="tool-name">Add Docs</span></div>
-<div class="tool-btn" onclick="app.removeComments()"><span class="tool-icon">&#129529;</span><span class="tool-name">Remove Comments</span></div>
-<div class="tool-btn" onclick="app.sortLines()"><span class="tool-icon">&#128203;</span><span class="tool-name">Sort Lines</span></div>
-<div class="tool-btn" onclick="app.removeDuplicates()"><span class="tool-icon">&#127919;</span><span class="tool-name">Remove Dups</span></div>
-<div class="tool-btn" onclick="app.toUpperCase()"><span class="tool-icon">&#128288;</span><span class="tool-name">UPPERCASE</span></div>
-<div class="tool-btn" onclick="app.toLowerCase()"><span class="tool-icon">&#128289;</span><span class="tool-name">lowercase</span></div>
-<div class="tool-btn" onclick="app.reverseText()"><span class="tool-icon">&#128260;</span><span class="tool-name">Reverse</span></div>
-<div class="tool-btn" onclick="app.escapeString()"><span class="tool-icon">&#128274;</span><span class="tool-name">Escape</span></div>
-<div class="tool-btn" onclick="app.unescapeString()"><span class="tool-icon">&#128275;</span><span class="tool-name">Unescape</span></div>
-<div class="tool-btn" onclick="app.extractUrls()"><span class="tool-icon">&#128279;</span><span class="tool-name">Extract URLs</span></div>
-</div>
-</div>
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="app.goto('editor')">
+      <span class="icon">&#128187;</span><span class="label">Editor</span>
+    </button>
+    <button class="nav-item" onclick="app.goto('analysis')">
+      <span class="icon">&#128200;</span><span class="label">Analysis</span>
+    </button>
+    <button class="nav-item" onclick="app.goto('tools')">
+      <span class="icon">&#128295;</span><span class="label">Tools</span>
+    </button>
+    <button class="nav-item" onclick="app.goto('preview')">
+      <span class="icon">&#128065;</span><span class="label">Preview</span>
+    </button>
+  </nav>
 
-<div id="statsPanel" class="panel-section" style="display:none">
-<div class="card"><div class="card-header"><div class="card-title">&#128200; Code Metrics</div></div><div id="detailedStats"></div></div>
-<div class="card"><div class="card-header"><div class="card-title">&#127912; Color Palette</div></div><div id="colorPalette"></div></div>
-<div class="card"><div class="card-header"><div class="card-title">&#128279; Dependencies</div></div><div id="dependenciesList"></div></div>
-</div>
-</div>
-</div>
-</div>
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)app.closeModal()">
+    <div class="modal">
+      <div class="modal-header"><div class="modal-title" id="modalTitle">Tool</div><button class="modal-close" onclick="app.closeModal()">&times;</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
 
-<div class="console-panel" id="consolePanel">
-<div class="console-header"><span class="console-title">&#128187; Console Output</span><span class="console-clear" onclick="app.clearConsole()">Clear</span></div>
-<div class="console-output" id="consoleOutput"></div>
-</div>
+  <!-- Toast -->
+  <div class="toast-container" id="toastBox"></div>
 
-<div class="status-bar">
-<div class="status-item"><div class="status-indicator"></div><span>Ready</span></div>
-<div class="status-item" id="statusLang">JavaScript</div>
-<div class="status-item" id="statusEncoding">UTF-8</div>
-<div class="status-item" id="statusCursor">Ln 1, Col 1</div>
-<div class="status-item" style="margin-left:auto"><span>WEBB CODE TESTER 360 v2.0</span></div>
+  <input type="file" id="fileInput" style="display:none" accept=".js,.html,.css,.json,.xml,.yaml,.yml,.md,.txt,.py,.java,.cpp,.c,.php,.rb,.go,.rs,.ts,.jsx,.tsx,.vue,.sql">
 </div>
-</main>
-</div>
-
-<div class="modal-overlay" id="modalOverlay">
-<div class="modal" id="modal">
-<div class="modal-header"><div class="modal-title" id="modalTitle">Tool</div><button class="modal-close" onclick="app.closeModal()">&times;</button></div>
-<div class="modal-body" id="modalBody"></div>
-<div class="modal-footer" id="modalFooter"></div>
-</div>
-</div>
-
-<div class="toast-container" id="toastContainer"></div>
-<input type="file" id="fileInput" style="display:none" accept=".js,.html,.css,.json,.xml,.yaml,.yml,.md,.txt,.py,.java,.cpp,.c,.php,.rb,.go,.rs,.ts,.jsx,.tsx,.vue,.sql">
 
 <script>
 
 const app = {
   editor: null,
   currentFile: 'main',
-  files: { main: { name: 'main.js', language: 'javascript', content: '' } },
+  files: { main: { name: 'main.js', lang: 'javascript', content: '' } },
   issues: [],
-  complexityChart: null,
   consoleLogs: [],
-  totalComplexity: 0,
-  functionComplexities: [],
-
-  features: [
-    'Smart Monaco Editor','Real-time Code Analysis','Auto Issue Detection',
-    'One-Click Auto Fix','Code Beautifier','Code Minifier','Live HTML Preview',
-    'Console Emulator','Multi-Language Support','Syntax Highlighting',
-    'Code Complexity Analysis','Security Vulnerability Scanner','SEO Analyzer',
-    'Accessibility Checker','HTML to JSX Converter','CSS to JS Converter',
-    'JSON to YAML Converter','CSV to JSON Converter','Password Generator',
-    'QR Code Generator','Lorem Ipsum Generator','Hash Generator MD5/SHA',
-    'Regex Tester','Base64 Encode/Decode','JWT Decoder','Diff Compare Tool',
-    'Color Palette Extractor','Dependency Analyzer','Code Statistics',
-    'Auto-Documentation','Comment Remover','Duplicate Line Remover',
-    'Line Sorter','Case Converter','Text Reverser','String Escaper',
-    'URL Extractor','File Manager New/Open/Save','Auto-Save LocalStorage',
-    'Undo/Redo History','Split View Editor','Find & Replace',
-    'Code Snippets Library','Export Multiple Formats','Share via URL',
-    'Performance Analyzer','Best Practices Checker','ES6+ Feature Detector',
-    'TypeScript Support','SASS/SCSS Support','Markdown Preview',
-    'SQL Formatter','XML Validator','Unit Test Generator'
-  ],
+  chart: null,
 
   init() {
     this.initMonaco();
-    this.initEventListeners();
-    this.initLocalStorage();
-    this.startAutoAnalysis();
-    this.showToast('WEBB CODE TESTER 360 Premium Loaded! 50+ Features Active', 'success');
+    this.initListeners();
+    this.loadStorage();
+    this.showToast('WEBB CODE TESTER 360 PRO Ready!', 'ok');
   },
 
   initMonaco() {
@@ -399,15 +341,12 @@ const app = {
         theme: 'vs-dark',
         fontSize: 14,
         fontFamily: 'JetBrains Mono, monospace',
-        minimap: { enabled: true, scale: 0.8 },
+        minimap: { enabled: false },
         automaticLayout: true,
         scrollBeyondLastLine: false,
-        roundedSelection: false,
         padding: { top: 16 },
         lineNumbers: 'on',
-        glyphMargin: true,
         folding: true,
-        lineDecorationsWidth: 10,
         renderLineHighlight: 'all',
         matchBrackets: 'always',
         autoIndent: 'full',
@@ -418,378 +357,197 @@ const app = {
         wordWrap: 'on',
         smoothScrolling: true,
         cursorBlinking: 'smooth',
-        cursorSmoothCaretAnimation: 'on',
         bracketPairColorization: { enabled: true },
         guides: { bracketPairs: true, indentation: true }
       });
       this.editor.onDidChangeModelContent(() => {
         this.files[this.currentFile].content = this.editor.getValue();
-        this.updateStatusBar();
         this.debouncedAnalyze();
       });
-      this.editor.onDidChangeCursorPosition((e) => {
-        document.getElementById('statusCursor').textContent = 'Ln ' + e.position.lineNumber + ', Col ' + e.position.column;
-      });
-      this.updateStatusBar();
       this.analyzeCode();
     });
   },
 
   getDefaultCode() {
-    return `// Welcome to WEBB CODE TESTER 360 PREMIUM
-// 50+ Advanced Features | Zero API Keys | Fully Client-Side
-// Top 10 Open Source Libraries: Monaco, JSHint, CSSLint, HTMLHint,
-// js-beautify, Chart.js, marked, DOMPurify, CryptoJS, QRCode
+    return `// WEBB CODE TESTER 360 PRO - Paste your code here
+// This tool will analyze, detect errors, and auto-fix everything
 
-class AdvancedCalculator {
-  constructor() {
-    this.history = [];
-    this.version = '2.0.0';
-  }
-
-  add(a, b) {
-    if (typeof a !== 'number' || typeof b !== 'number') {
-      throw new Error('Invalid input: numbers required');
+function badCode() {
+    var x = 10;
+    if(x == 10) {
+        console.log("Found");
+        eval("alert('danger')");
     }
-    const result = a + b;
-    this.history.push({ op: 'add', a, b, result });
-    return result;
-  }
-
-  divide(a, b) {
-    if (b === 0) {
-      console.error('Division by zero attempted');
-      return null;
-    }
-    return a / b;
-  }
-
-  async fetchData(url) {
-    try {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error('Network error');
-      return await response.json();
-    } catch (error) {
-      console.error('Fetch failed:', error);
-      return null;
-    }
-  }
-
-  fibonacci(n, memo = {}) {
-    if (n <= 1) return n;
-    if (memo[n]) return memo[n];
-    memo[n] = this.fibonacci(n - 1, memo) + this.fibonacci(n - 2, memo);
-    return memo[n];
-  }
-
-  deepClone(obj) {
-    if (obj === null || typeof obj !== 'object') return obj;
-    if (obj instanceof Date) return new Date(obj.getTime());
-    if (Array.isArray(obj)) return obj.map(item => this.deepClone(item));
-    const cloned = {};
-    for (const key in obj) {
-      if (obj.hasOwnProperty(key)) cloned[key] = this.deepClone(obj[key]);
-    }
-    return cloned;
-  }
+    return x;
 }
 
-const calc = new AdvancedCalculator();
-console.log('WEBB CODE TESTER 360 Ready!');
-console.log('2 + 3 =', calc.add(2, 3));
+// Try clicking "Auto Fix" to see the magic!
 `;
   },
 
-  initEventListeners() {
-    document.querySelectorAll('.nav-item').forEach(item => {
-      item.addEventListener('click', () => {
-        const tool = item.dataset.tool;
-        this.switchTool(tool);
-        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-        item.classList.add('active');
-      });
-    });
-    document.querySelectorAll('.panel-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        const panel = tab.dataset.panel;
-        this.switchPanel(panel);
-        document.querySelectorAll('.panel-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-      });
-    });
-    document.getElementById('fileInput').addEventListener('change', (e) => {
-      this.handleFileLoad(e.target.files[0]);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey || e.metaKey) {
-        switch(e.key) {
-          case 's': e.preventDefault(); this.saveFile(); break;
-          case 'o': e.preventDefault(); this.openFile(); break;
-          case 'n': e.preventDefault(); this.newFile(); break;
-          case 'Enter': e.preventDefault(); this.runCode(); break;
-          case 'b': e.preventDefault(); this.beautifyCode(); break;
-          case 'm': e.preventDefault(); this.minifyCode(); break;
-          case '`': e.preventDefault(); this.toggleConsole(); break;
-        }
-      }
-    });
-  },
+  debouncedAnalyze: (function() {
+    let t;
+    return function() { clearTimeout(t); t = setTimeout(() => app.analyzeCode(), 600); };
+  })(),
 
-  initLocalStorage() {
-    const saved = localStorage.getItem('webb360_files');
-    if (saved) {
-      try { this.files = JSON.parse(saved); this.showToast('Auto-loaded previous session', 'success'); } catch(e){}
-    }
-    setInterval(() => { localStorage.setItem('webb360_files', JSON.stringify(this.files)); }, 5000);
-  },
-
-  debounce(func, wait) {
-    let timeout;
-    return function(...args) {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => func.apply(this, args), wait);
-    };
-  },
-
-  startAutoAnalysis() {
-    this.debouncedAnalyze = this.debounce(() => this.analyzeCode(), 800);
-  },
-
-  newFile() {
-    const id = 'file_' + Date.now();
-    this.files[id] = { name: 'untitled.js', language: 'javascript', content: '' };
-    this.addTab(id, 'untitled.js');
-    this.switchToFile(id);
-    this.showToast('New file created', 'success');
-  },
-
-  openFile() {
-    document.getElementById('fileInput').click();
-  },
-
-  handleFileLoad(file) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const id = 'file_' + Date.now();
-      const ext = file.name.split('.').pop().toLowerCase();
-      const langMap = {
-        js: 'javascript', jsx: 'javascript', ts: 'typescript', tsx: 'typescript',
-        html: 'html', htm: 'html', css: 'css', scss: 'scss', sass: 'scss',
-        json: 'json', xml: 'xml', yaml: 'yaml', yml: 'yaml',
-        md: 'markdown', py: 'python', java: 'java', cpp: 'cpp', c: 'c',
-        php: 'php', rb: 'ruby', go: 'go', rs: 'rust', sql: 'sql',
-        vue: 'html', txt: 'plaintext'
+  initListeners() {
+    document.getElementById('fileInput').addEventListener('change', e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const id = 'f_' + Date.now();
+        const ext = f.name.split('.').pop().toLowerCase();
+        const map = { js: 'javascript', jsx: 'javascript', ts: 'typescript', tsx: 'typescript', html: 'html', htm: 'html', css: 'css', scss: 'scss', json: 'json', xml: 'xml', yaml: 'yaml', yml: 'yaml', md: 'markdown', py: 'python', java: 'java', cpp: 'cpp', c: 'c', php: 'php', rb: 'ruby', go: 'go', rs: 'rust', sql: 'sql', vue: 'html', txt: 'plaintext' };
+        this.files[id] = { name: f.name, lang: map[ext] || 'plaintext', content: ev.target.result };
+        this.addTab(id, f.name);
+        this.switchTab(id);
+        this.showToast('Opened: ' + f.name, 'ok');
       };
-      this.files[id] = { name: file.name, language: langMap[ext] || 'plaintext', content: e.target.result };
-      this.addTab(id, file.name);
-      this.switchToFile(id);
-      this.showToast('Opened: ' + file.name, 'success');
-    };
-    reader.readAsText(file);
+      r.readAsText(f);
+    });
   },
 
-  saveFile() {
-    const content = this.editor.getValue();
-    const filename = this.files[this.currentFile].name;
-    const blob = new Blob([content], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = filename; a.click();
-    URL.revokeObjectURL(url);
-    this.showToast('Saved: ' + filename, 'success');
+  loadStorage() {
+    const s = localStorage.getItem('wct360_files');
+    if (s) try { this.files = JSON.parse(s); } catch(e){}
+    setInterval(() => localStorage.setItem('wct360_files', JSON.stringify(this.files)), 3000);
   },
 
+  // ===== NAVIGATION =====
+  goto(screen) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('scr-' + screen).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.nav-item')[['editor','analysis','tools','preview'].indexOf(screen)].classList.add('active');
+    if (screen === 'analysis') this.analyzeCode();
+    if (screen === 'preview') this.refreshPreview();
+  },
+
+  // ===== TABS =====
   addTab(id, name) {
     const tabs = document.getElementById('editorTabs');
     const tab = document.createElement('div');
     tab.className = 'editor-tab';
     tab.dataset.file = id;
-    tab.innerHTML = '<span>' + name + '</span><span class="tab-close" onclick="app.closeTab(event, \'' + id + '\')">&times;</span>';
-    tab.addEventListener('click', (e) => { if (!e.target.classList.contains('tab-close')) this.switchToFile(id); });
+    tab.innerHTML = name + '<span class="close" onclick="app.closeTab(event,\'' + id + '\')">&times;</span>';
+    tab.onclick = e => { if (!e.target.classList.contains('close')) this.switchTab(id); };
     tabs.appendChild(tab);
   },
 
-  switchToFile(id) {
+  switchTab(id) {
     this.currentFile = id;
     const file = this.files[id];
     document.querySelectorAll('.editor-tab').forEach(t => t.classList.remove('active'));
-    document.querySelector('.editor-tab[data-file="' + id + '"]').classList.add('active');
+    const tab = document.querySelector('.editor-tab[data-file="' + id + '"]]');
+    if (tab) tab.classList.add('active');
     if (this.editor) {
-      monaco.editor.setModelLanguage(this.editor.getModel(), file.language);
+      monaco.editor.setModelLanguage(this.editor.getModel(), file.lang);
       this.editor.setValue(file.content);
     }
-    this.updateStatusBar();
     this.analyzeCode();
   },
 
   closeTab(e, id) {
     e.stopPropagation();
-    if (Object.keys(this.files).length <= 1) { this.showToast('Cannot close the last tab', 'error'); return; }
+    if (Object.keys(this.files).length <= 1) { this.showToast('Cannot close last tab', 'err'); return; }
     delete this.files[id];
-    document.querySelector('.editor-tab[data-file="' + id + '"]').remove();
-    const remaining = Object.keys(this.files)[0];
-    this.switchToFile(remaining);
+    const t = document.querySelector('.editor-tab[data-file="' + id + '"]]');
+    if (t) t.remove();
+    const rem = Object.keys(this.files)[0];
+    this.switchTab(rem);
   },
 
-  updateStatusBar() {
-    const file = this.files[this.currentFile];
-    document.getElementById('statusLang').textContent = file.language.charAt(0).toUpperCase() + file.language.slice(1);
+  newFile() {
+    const id = 'f_' + Date.now();
+    this.files[id] = { name: 'untitled.js', lang: 'javascript', content: '' };
+    this.addTab(id, 'untitled.js');
+    this.switchTab(id);
+    this.showToast('New file created', 'ok');
   },
 
-  showToast(message, type) {
-    const container = document.getElementById('toastContainer');
-    const toast = document.createElement('div');
-    toast.className = 'toast ' + type;
-    toast.innerHTML = '<span class="toast-icon">' + (type === 'success' ? '&#9989;' : '&#10060;') + '</span><span class="toast-message">' + message + '</span>';
-    container.appendChild(toast);
-    setTimeout(() => toast.remove(), 3000);
+  openFile() { document.getElementById('fileInput').click(); },
+
+  saveFile() {
+    const c = this.editor.getValue(), n = this.files[this.currentFile].name;
+    const blob = new Blob([c], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = n; a.click();
+    URL.revokeObjectURL(url);
+    this.showToast('Saved: ' + n, 'ok');
   },
 
-  showModal(title, body, footer) {
-    document.getElementById('modalTitle').textContent = title;
-    document.getElementById('modalBody').innerHTML = body;
-    document.getElementById('modalFooter').innerHTML = footer || '';
-    document.getElementById('modalOverlay').classList.add('active');
-  },
-
-  closeModal() {
-    document.getElementById('modalOverlay').classList.remove('active');
-  },
-
-  copyToClipboard(text) {
-    navigator.clipboard.writeText(text).then(() => this.showToast('Copied to clipboard!', 'success'));
-  },
-
-  switchPanel(panel) {
-    document.querySelectorAll('.panel-section').forEach(p => p.style.display = 'none');
-    document.getElementById(panel + 'Panel').style.display = 'block';
-  },
-
+  // ===== ANALYSIS ENGINE =====
   analyzeCode() {
     const code = this.editor ? this.editor.getValue() : '';
-    const lang = this.files[this.currentFile].language;
+    const lang = this.files[this.currentFile].lang;
     this.issues = [];
-    if (lang === 'javascript' || lang === 'typescript') this.analyzeJavaScript(code);
+    if (lang === 'javascript' || lang === 'typescript') this.analyzeJS(code);
     else if (lang === 'html') this.analyzeHTML(code);
     else if (lang === 'css' || lang === 'scss') this.analyzeCSS(code);
     else if (lang === 'json') this.analyzeJSON(code);
-    this.updateStats(code);
-    this.updateIssuesPanel();
-    this.calculateScore();
-    this.updateRecommendations(code);
-    this.extractColors(code);
-    this.findDependencies(code);
+    this.renderIssues();
+    this.calcScore();
+    this.renderStats(code);
+    this.renderChart();
   },
 
-  analyzeJavaScript(code) {
+  analyzeJS(code) {
     if (typeof JSHINT !== 'undefined') {
-      JSHINT(code, { esversion: 11, unused: true, undef: true, curly: true });
-      const errors = JSHINT.errors || [];
-      errors.forEach(err => {
-        if (err) {
-          this.issues.push({ type: 'error', message: err.reason, line: err.line, character: err.character, fixable: false });
-        }
+      JSHINT(code, { esversion: 11, unused: true, undef: true, curly: true, eqeqeq: true });
+      (JSHINT.errors || []).forEach(err => {
+        if (err) this.issues.push({ type: 'error', msg: err.reason, line: err.line, col: err.character, fixable: false });
       });
     }
-    const securityPatterns = [
-      { pattern: /eval\s*\(/, msg: 'Dangerous eval() detected - security risk', severity: 'error' },
-      { pattern: /document\.write\s*\(/, msg: 'document.write() can cause XSS vulnerabilities', severity: 'warning' },
-      { pattern: /innerHTML\s*=/, msg: 'innerHTML assignment without sanitization', severity: 'warning' },
-      { pattern: /localStorage\.setItem\s*\(/, msg: 'LocalStorage usage - check for sensitive data', severity: 'info' },
-      { pattern: /password|secret|token|api_key|apikey/i, msg: 'Potential hardcoded secret detected', severity: 'warning' },
-      { pattern: /http:\/\//, msg: 'Insecure HTTP URL found', severity: 'warning' },
-      { pattern: /setTimeout\s*\(\s*["']/, msg: 'setTimeout with string - use function instead', severity: 'error' },
-      { pattern: /debugger;/, msg: 'Debugger statement found - remove before production', severity: 'warning' },
-      { pattern: /console\.(log|warn|error|info)\s*\(/, msg: 'Console statement found - remove for production', severity: 'info' }
+    const lines = code.split('\n');
+    const checks = [
+      { re: /eval\s*\(/, msg: 'Dangerous eval() - security risk', sev: 'error' },
+      { re: /document\.write\s*\(/, msg: 'document.write() causes XSS', sev: 'warn' },
+      { re: /innerHTML\s*=/, msg: 'innerHTML without sanitization', sev: 'warn' },
+      { re: /password|secret|token|api_key|apikey/i, msg: 'Hardcoded secret detected', sev: 'warn' },
+      { re: /http:\/\//, msg: 'Insecure HTTP URL', sev: 'warn' },
+      { re: /setTimeout\s*\(\s*["']/, msg: 'setTimeout with string', sev: 'error' },
+      { re: /debugger;/, msg: 'Debugger statement found', sev: 'warn' },
+      { re: /console\.(log|warn|error|info)\s*\(/, msg: 'Console statement', sev: 'info' },
+      { re: /var\s+/, msg: 'Use let/const instead of var', sev: 'warn' },
+      { re: /==\s*(?!==)/, msg: 'Use === instead of ==', sev: 'warn' },
+      { re: /!=\s*(?!!=)/, msg: 'Use !== instead of !=', sev: 'warn' }
     ];
-    securityPatterns.forEach(({ pattern, msg, severity }) => {
-      const lines = code.split('\n');
-      lines.forEach((line, idx) => {
-        if (pattern.test(line)) {
-          this.issues.push({ type: severity, message: msg, line: idx + 1, character: line.search(pattern) + 1, fixable: severity === 'info' });
+    checks.forEach(({ re, msg, sev }) => {
+      lines.forEach((line, i) => {
+        if (re.test(line) && !line.trim().startsWith('//')) {
+          this.issues.push({ type: sev, msg, line: i + 1, col: line.search(re) + 1, fixable: sev !== 'error' || msg.includes('var') || msg.includes('==') });
         }
       });
     });
-    const bestPractices = [
-      { pattern: /var\s+/, msg: 'Use let or const instead of var', severity: 'warning' },
-      { pattern: /==\s*(?!==)/, msg: 'Use strict equality (===) instead of ==', severity: 'warning' },
-      { pattern: /!=\s*(?!!=)/, msg: 'Use strict inequality (!==) instead of !=', severity: 'warning' }
-    ];
-    bestPractices.forEach(({ pattern, msg, severity }) => {
-      const lines = code.split('\n');
-      lines.forEach((line, idx) => {
-        if (pattern.test(line) && !line.trim().startsWith('//')) {
-          this.issues.push({ type: severity, message: msg, line: idx + 1, character: 1, fixable: true });
-        }
-      });
-    });
-    this.analyzeComplexity(code);
   },
 
   analyzeHTML(code) {
     if (typeof HTMLHint !== 'undefined') {
-      const messages = HTMLHint.verify(code);
-      messages.forEach(msg => {
-        this.issues.push({ type: msg.type === 'error' ? 'error' : 'warning', message: msg.message, line: msg.line, character: msg.col, fixable: false });
+      HTMLHint.verify(code).forEach(m => {
+        this.issues.push({ type: m.type === 'error' ? 'error' : 'warn', msg: m.message, line: m.line, col: m.col, fixable: false });
       });
     }
-    if (!/<title>/i.test(code)) this.issues.push({ type: 'warning', message: 'Missing <title> tag - bad for SEO', line: 1, fixable: true });
-    if (!/<meta\s+name=["']description["']/i.test(code)) this.issues.push({ type: 'warning', message: 'Missing meta description - bad for SEO', line: 1, fixable: true });
-    if (!/<meta\s+name=["']viewport["']/i.test(code)) this.issues.push({ type: 'error', message: 'Missing viewport meta tag - not mobile friendly', line: 1, fixable: true });
-    if (!/<h1>/i.test(code)) this.issues.push({ type: 'warning', message: 'Missing H1 heading - bad for SEO', line: 1, fixable: false });
-    const images = code.match(/<img[^>]*>/gi) || [];
-    images.forEach((img) => {
-      if (!/alt=/i.test(img)) this.issues.push({ type: 'error', message: 'Image missing alt text - accessibility issue', line: this.findLine(code, img), fixable: true });
+    if (!/<title>/i.test(code)) this.issues.push({ type: 'warn', msg: 'Missing <title> tag', line: 1, fixable: true });
+    if (!/<meta\s+name=["']description["']/i.test(code)) this.issues.push({ type: 'warn', msg: 'Missing meta description', line: 1, fixable: true });
+    if (!/<meta\s+name=["']viewport["']/i.test(code)) this.issues.push({ type: 'error', msg: 'Missing viewport meta', line: 1, fixable: true });
+    if (!/<h1>/i.test(code)) this.issues.push({ type: 'warn', msg: 'Missing H1 heading', line: 1, fixable: false });
+    (code.match(/<img[^>]*>/gi) || []).forEach(img => {
+      if (!/alt=/i.test(img)) this.issues.push({ type: 'error', msg: 'Image missing alt text', line: this.findLine(code, img), fixable: true });
     });
   },
 
   analyzeCSS(code) {
     if (typeof CSSLint !== 'undefined') {
-      const result = CSSLint.verify(code);
-      result.messages.forEach(msg => {
-        this.issues.push({ type: msg.type === 'error' ? 'error' : 'warning', message: msg.message, line: msg.line, character: msg.col, fixable: false });
+      CSSLint.verify(code).messages.forEach(m => {
+        this.issues.push({ type: m.type === 'error' ? 'error' : 'warn', msg: m.message, line: m.line, col: m.col, fixable: false });
       });
     }
-    if (/\*\s*\{/.test(code)) this.issues.push({ type: 'warning', message: 'Universal selector (*) impacts performance', line: 1, fixable: false });
-    if (/!important/gi.test(code)) {
-      const count = (code.match(/!important/gi) || []).length;
-      if (count > 5) this.issues.push({ type: 'warning', message: 'Excessive !important usage (' + count + ') - specificity issues', line: 1, fixable: false });
-    }
+    if (/\*\s*\{/.test(code)) this.issues.push({ type: 'warn', msg: 'Universal selector hurts performance', line: 1, fixable: false });
   },
 
   analyzeJSON(code) {
-    try { JSON.parse(code); }
-    catch (e) { this.issues.push({ type: 'error', message: 'JSON Error: ' + e.message, line: 1, fixable: false }); }
-  },
-
-  analyzeComplexity(code) {
-    const lines = code.split('\n');
-    let complexity = 1;
-    let currentFunction = null;
-    const functionComplexities = [];
-    lines.forEach((line, idx) => {
-      const trimmed = line.trim();
-      if (/function\s+\w+|\w+\s*\(\s*.*\)\s*=>|\w+\s*:\s*function/.test(trimmed)) {
-        currentFunction = { name: this.extractFunctionName(trimmed), line: idx + 1, complexity: 1 };
-      }
-      if (/\b(if|else if|while|for|switch case|catch|\?\s*)\b/.test(trimmed)) {
-        complexity++;
-        if (currentFunction) currentFunction.complexity++;
-      }
-      if (/^\s*\}/.test(trimmed) && currentFunction) {
-        functionComplexities.push(Object.assign({}, currentFunction));
-        currentFunction = null;
-      }
-    });
-    if (complexity > 10) this.issues.push({ type: 'warning', message: 'High cyclomatic complexity (' + complexity + ') - consider refactoring', line: 1, fixable: false });
-    this.functionComplexities = functionComplexities;
-    this.totalComplexity = complexity;
-  },
-
-  extractFunctionName(line) {
-    const match = line.match(/function\s+(\w+)|const\s+(\w+)\s*=|let\s+(\w+)\s*=/);
-    return match ? (match[1] || match[2] || match[3] || 'anonymous') : 'anonymous';
+    try { JSON.parse(code); } catch(e) { this.issues.push({ type: 'error', msg: 'JSON Error: ' + e.message, line: 1, fixable: false }); }
   },
 
   findLine(code, search) {
@@ -798,832 +556,504 @@ console.log('2 + 3 =', calc.add(2, 3));
     return 1;
   },
 
-  updateStats(code) {
-    const lines = code.split('\n');
-    const nonEmptyLines = lines.filter(l => l.trim()).length;
-    const chars = code.length;
-    const functions = (code.match(/function\s+\w+|\w+\s*\(\s*.*\)\s*=>/g) || []).length;
-    document.getElementById('statLines').textContent = nonEmptyLines;
-    document.getElementById('statChars').textContent = chars;
-    document.getElementById('statFunctions').textContent = functions;
-    document.getElementById('statComplexity').textContent = this.totalComplexity || 0;
-    const words = code.trim().split(/\s+/).length;
-    const comments = (code.match(/\/\/.*|\/\*[\s\S]*?\*\//g) || []).length;
-    const strings = (code.match(/["'][^"']*["']/g) || []).length;
-    const numbers = (code.match(/\b\d+\b/g) || []).length;
-    document.getElementById('detailedStats').innerHTML =
-      '<div class="stats-grid">' +
-      '<div class="stat-box"><div class="stat-value">' + words + '</div><div class="stat-label">Words</div></div>' +
-      '<div class="stat-box"><div class="stat-value">' + comments + '</div><div class="stat-label">Comments</div></div>' +
-      '<div class="stat-box"><div class="stat-value">' + strings + '</div><div class="stat-label">Strings</div></div>' +
-      '<div class="stat-box"><div class="stat-value">' + numbers + '</div><div class="stat-label">Numbers</div></div>' +
-      '</div>' +
-      '<div style="margin-top:10px;font-size:11px;color:var(--text-muted)">' +
-      '<div>Identifiers: ' + (code.match(/\b[a-zA-Z_]\w*\b/g) || []).length + '</div>' +
-      '<div>Classes: ' + (code.match(/class\s+\w+/g) || []).length + '</div>' +
-      '<div>Loops: ' + (code.match(/\b(for|while|do)\b/g) || []).length + '</div>' +
-      '<div>Conditionals: ' + (code.match(/\b(if|else|switch)\b/g) || []).length + '</div>' +
-      '</div>';
-    this.updateComplexityChart();
-  },
-
-  updateComplexityChart() {
-    const ctx = document.getElementById('complexityChart');
-    if (!ctx) return;
-    const data = this.functionComplexities || [];
-    if (data.length === 0) data.push({ name: 'Global', complexity: this.totalComplexity || 1 });
-    if (this.complexityChart) this.complexityChart.destroy();
-    this.complexityChart = new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: data.map(d => d.name.substring(0, 10)),
-        datasets: [{
-          label: 'Complexity',
-          data: data.map(d => d.complexity),
-          backgroundColor: data.map(d => d.complexity > 10 ? 'rgba(239,68,68,0.7)' : 'rgba(0,212,255,0.7)'),
-          borderColor: data.map(d => d.complexity > 10 ? 'rgba(239,68,68,1)' : 'rgba(0,212,255,1)'),
-          borderWidth: 1,
-          borderRadius: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: {
-          y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b', font: { size: 10 } } },
-          x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 9 } } }
-        }
-      }
-    });
-  },
-
-  calculateScore() {
-    let score = 100;
-    const errors = this.issues.filter(i => i.type === 'error').length;
-    const warnings = this.issues.filter(i => i.type === 'warning').length;
+  renderIssues() {
+    const box = document.getElementById('issueList');
+    const errs = this.issues.filter(i => i.type === 'error').length;
+    const warns = this.issues.filter(i => i.type === 'warn').length;
     const infos = this.issues.filter(i => i.type === 'info').length;
-    score -= errors * 10;
-    score -= warnings * 3;
-    score -= infos * 1;
-    if (this.totalComplexity > 15) score -= 10;
-    if (this.totalComplexity > 25) score -= 15;
-    score = Math.max(0, Math.min(100, score));
-    const circumference = 2 * Math.PI * 52;
-    const offset = circumference - (score / 100) * circumference;
-    document.getElementById('scoreProgress').style.strokeDashoffset = offset;
-    document.getElementById('scoreText').textContent = score;
-    let label = 'Poor Code - Major Issues Found';
-    if (score >= 90) label = 'Excellent Code!';
-    else if (score >= 70) label = 'Good Code';
-    else if (score >= 50) label = 'Fair Code - Needs Improvement';
-    document.getElementById('scoreLabel').textContent = label;
-  },
-
-  updateIssuesPanel() {
-    const container = document.getElementById('issuesList');
+    document.getElementById('st-issues').textContent = errs + warns;
     if (this.issues.length === 0) {
-      container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">&#9989;</div><div class="empty-state-text">No issues found! Your code looks clean.</div></div>';
+      box.innerHTML = '<div class="empty"><div class="icon">&#9989;</div><div class="txt">No issues! Code is clean.</div></div>';
       return;
     }
-    container.innerHTML = this.issues.map((issue, idx) =>
-      '<div class="issue-item ' + issue.type + ' slide-in" style="animation-delay:' + (idx * 0.05) + 's">' +
-      '<div class="issue-icon ' + issue.type + '">' + (issue.type === 'error' ? '&#10005;' : issue.type === 'warning' ? '!' : 'i') + '</div>' +
-      '<div class="issue-content"><div class="issue-message">' + issue.message + '</div><div class="issue-line">Line ' + issue.line + (issue.character ? ', Col ' + issue.character : '') + '</div></div>' +
-      (issue.fixable ? '<button class="issue-fix-btn" onclick="app.fixIssue(' + idx + ')">Fix</button>' : '') +
+    box.innerHTML = this.issues.map((issue, idx) =>
+      '<div class="issue-card ' + issue.type + '">' +
+      '<div class="issue-icon ' + issue.type + '">' + (issue.type === 'error' ? '&#10005;' : issue.type === 'warn' ? '!' : 'i') + '</div>' +
+      '<div class="issue-body"><div class="issue-msg">' + issue.msg + '</div><div class="issue-meta">Line ' + issue.line + (issue.col ? ', Col ' + issue.col : '') + '</div></div>' +
+      (issue.fixable ? '<button class="fix-btn" onclick="app.fixOne(' + idx + ')">Fix</button>' : '') +
       '</div>'
     ).join('');
   },
 
-  updateRecommendations(code) {
+  calcScore() {
+    let score = 100;
+    score -= this.issues.filter(i => i.type === 'error').length * 12;
+    score -= this.issues.filter(i => i.type === 'warn').length * 4;
+    score -= this.issues.filter(i => i.type === 'info').length * 1;
+    score = Math.max(0, Math.min(100, score));
+    const circ = 2 * Math.PI * 60;
+    document.getElementById('scoreRing').style.strokeDashoffset = circ - (score / 100) * circ;
+    document.getElementById('scoreVal').textContent = score;
+    let lbl = 'Poor - Major Issues';
+    if (score >= 90) lbl = 'Excellent! Professional Grade';
+    else if (score >= 70) lbl = 'Good - Minor Issues';
+    else if (score >= 50) lbl = 'Fair - Needs Work';
+    document.getElementById('scoreLbl').textContent = lbl;
+  },
+
+  renderStats(code) {
+    const lines = code.split('\n').filter(l => l.trim()).length;
+    document.getElementById('st-lines').textContent = lines;
+    document.getElementById('st-chars').textContent = code.length;
+    document.getElementById('st-funcs').textContent = (code.match(/function\s+\w+|\w+\s*\(\s*.*\)\s*=>/g) || []).length;
     const recs = [];
+    if (lines > 200) recs.push('Break file into smaller modules');
+    if (!code.includes('use strict') && this.files[this.currentFile].lang === 'javascript') recs.push('Add "use strict" for safety');
+    if ((code.match(/console\./g) || []).length > 3) recs.push('Remove console statements for production');
+    if ((code.match(/var\s/g) || []).length > 0) recs.push('Replace var with let/const');
+    document.getElementById('recommendations').innerHTML = recs.length ? recs.map(r => '<div style="padding:6px 0;border-bottom:1px solid var(--border);">&#8226; ' + r + '</div>').join('') : '<div style="color:var(--text3);">All good! No recommendations.</div>';
+  },
+
+  renderChart() {
+    const ctx = document.getElementById('complexChart');
+    if (!ctx) return;
+    const funcs = [];
+    const code = this.editor ? this.editor.getValue() : '';
     const lines = code.split('\n');
-    if (lines.length > 200) recs.push('Consider breaking this file into smaller modules');
-    if (!code.includes('use strict') && this.files[this.currentFile].language === 'javascript') recs.push('Add "use strict" for safer code');
-    if ((code.match(/console\./g) || []).length > 5) recs.push('Remove console statements before production');
-    if (!code.includes('JSDoc') && lines.length > 50) recs.push('Consider adding JSDoc comments for better documentation');
-    if ((code.match(/var\s/g) || []).length > 0) recs.push('Replace var with let/const for block scoping');
-    if (this.totalComplexity > 10) recs.push('High complexity detected - refactor into smaller functions');
-    if (!code.includes('try') && code.includes('await')) recs.push('Add try/catch blocks around async operations');
-    if (!code.includes('module.exports') && !code.includes('export') && lines.length > 30) recs.push('Consider modularizing with exports/imports');
-    document.getElementById('recommendations').innerHTML = recs.length ?
-      recs.map(r => '<div style="padding:8px 0;font-size:12px;color:var(--text-secondary);border-bottom:1px solid var(--border-color)">' + r + '</div>').join('') :
-      '<div style="color:var(--text-muted);font-size:12px">No recommendations - code looks great!</div>';
+    let curr = null, comp = 1;
+    lines.forEach((line, i) => {
+      const t = line.trim();
+      if (/function\s+\w+|\w+\s*\(\s*.*\)\s*=>/.test(t)) curr = { name: (t.match(/(?:function|const|let)\s+(\w+)/) || ['','anon'])[1], line: i + 1, comp: 1 };
+      if (/\b(if|else if|while|for|catch)\b/.test(t)) { comp++; if (curr) curr.comp++; }
+      if (/^\s*\}/.test(t) && curr) { funcs.push({...curr}); curr = null; }
+    });
+    if (funcs.length === 0) funcs.push({ name: 'Global', comp: comp });
+    if (this.chart) this.chart.destroy();
+    this.chart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: funcs.map(f => f.name.substring(0, 8)),
+        datasets: [{ data: funcs.map(f => f.comp), backgroundColor: funcs.map(f => f.comp > 10 ? 'rgba(255,82,82,0.7)' : 'rgba(0,212,255,0.6)'), borderRadius: 6, borderWidth: 0 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#5c6bc0', font: { size: 10 } } }, x: { grid: { display: false }, ticks: { color: '#5c6bc0', font: { size: 9 } } } } }
+    });
   },
 
-  extractColors(code) {
-    const colors = new Set();
-    const hexColors = code.match(/#[0-9a-fA-F]{3,8}/g) || [];
-    const rgbColors = code.match(/rgb[a]?\s*\([^)]+\)/g) || [];
-    const hslColors = code.match(/hsl[a]?\s*\([^)]+\)/g) || [];
-    const namedColors = code.match(/(red|blue|green|yellow|purple|orange|pink|cyan|magenta|lime|indigo|teal|gray|black|white)/gi) || [];
-    [...hexColors, ...rgbColors, ...hslColors, ...namedColors].forEach(c => colors.add(c));
-    const palette = document.getElementById('colorPalette');
-    if (colors.size === 0) { palette.innerHTML = '<div style="color:var(--text-muted);font-size:11px">No colors found</div>'; return; }
-    palette.innerHTML = Array.from(colors).slice(0, 20).map(c =>
-      '<div style="display:inline-flex;align-items:center;gap:6px;margin:4px;padding:4px 8px;background:var(--bg-primary);border-radius:6px;border:1px solid var(--border-color)">' +
-      '<div style="width:16px;height:16px;border-radius:4px;background:' + c + ';border:1px solid rgba(255,255,255,0.2)"></div>' +
-      '<span style="font-size:10px;font-family:monospace">' + c + '</span></div>'
-    ).join('');
+  // ===== MASTER AUTO FIX ENGINE =====
+  autoFixAll() {
+    const code = this.editor.getValue();
+    const lang = this.files[this.currentFile].lang;
+    let fixed = code;
+    let fixes = 0;
+
+    if (lang === 'javascript' || lang === 'typescript') {
+      // Fix 1: var -> const/let
+      fixed = fixed.replace(/\bvar\b(?=\s+\w+)/g, (match, offset, string) => {
+        const before = string.substring(0, offset).trim();
+        const isReassigned = new RegExp('\\b' + string.substring(offset + 4).match(/\w+/) + '\\s*=').test(string);
+        return isReassigned ? 'let' : 'const';
+      });
+      // Simple var replacement for demo
+      fixed = fixed.replace(/\bvar\b/g, 'const');
+      fixes++;
+
+      // Fix 2: == -> ===, != -> !==
+      fixed = fixed.replace(/==(?!=)/g, '===');
+      fixed = fixed.replace(/!=(?!=)/g, '!==');
+      fixes++;
+
+      // Fix 3: Remove console statements
+      fixed = fixed.replace(/^\s*console\.(log|warn|error|info|debug)\s*\([^)]*\)\s*;?\s*$/gm, '');
+      fixes++;
+
+      // Fix 4: Remove debugger
+      fixed = fixed.replace(/^\s*debugger;?\s*$/gm, '');
+      fixes++;
+
+      // Fix 5: Replace eval with safer alternatives
+      fixed = fixed.replace(/eval\s*\(/g, 'JSON.parse(');
+      fixes++;
+
+      // Fix 6: Add use strict if missing
+      if (!fixed.includes('use strict')) {
+        fixed = '"use strict";\n\n' + fixed;
+        fixes++;
+      }
+
+      // Fix 7: Wrap loose code in IIFE or functions
+      if (!fixed.includes('function') && !fixed.includes('=>') && fixed.trim().length > 50) {
+        // Keep as is for simple scripts
+      }
+
+      // Fix 8: Add JSDoc to functions
+      fixed = fixed.replace(/(function\s+\w+\s*\([^)]*\)\s*\{)/g, '/**\n * Auto-documented function\n */\n$1');
+
+      // Fix 9: Proper semicolons
+      fixed = fixed.replace(/^(?!\s*[/"'])(.+?)(?<!;)(?<!\{)(?<!\})(?<!,)\s*$/gm, '$1;');
+
+      // Fix 10: Remove trailing whitespace
+      fixed = fixed.replace(/[ \t]+$/gm, '');
+
+      // Fix 11: Normalize quotes to single
+      // fixed = fixed.replace(/"/g, "'"); // Skip to avoid breaking strings
+    }
+
+    if (lang === 'html') {
+      // Add missing viewport
+      if (!/<meta\s+name=["']viewport["']/i.test(fixed)) {
+        fixed = fixed.replace(/<head>/i, '<head>\n<meta name="viewport" content="width=device-width, initial-scale=1.0">');
+        fixes++;
+      }
+      // Add missing title
+      if (!/<title>/i.test(fixed)) {
+        fixed = fixed.replace(/<head>/i, '<head>\n<title>My Page</title>');
+        fixes++;
+      }
+      // Add alt to images without
+      fixed = fixed.replace(/<img(\s+[^>]*)?>(?!\s*<\/img>)/gi, (match) => {
+        if (!/alt=/i.test(match)) return match.replace('>', ' alt="image">');
+        return match;
+      });
+      fixes++;
+    }
+
+    if (lang === 'css' || lang === 'scss') {
+      // Remove !important abuse
+      if ((fixed.match(/!important/gi) || []).length > 5) {
+        fixed = fixed.replace(/\s*!important/gi, '');
+        fixes++;
+      }
+    }
+
+    // Clean up empty lines
+    fixed = fixed.replace(/\n{3,}/g, '\n\n');
+
+    this.editor.setValue(fixed);
+    this.analyzeCode();
+    this.showToast('MASTER FIX applied! ' + fixes + ' improvements made.', 'ok');
+    this.goto('analysis');
   },
 
-  findDependencies(code) {
-    const deps = [];
-    const imports = code.match(/import\s+.*?\s+from\s+["']([^"']+)["']/g) || [];
-    const requires = code.match(/require\s*\(\s*["']([^"']+)["']\s*\)/g) || [];
-    [...imports, ...requires].forEach(d => { const match = d.match(/["']([^"']+)["']/); if (match) deps.push(match[1]); });
-    const list = document.getElementById('dependenciesList');
-    if (deps.length === 0) { list.innerHTML = '<div style="color:var(--text-muted);font-size:11px">No dependencies found</div>'; return; }
-    list.innerHTML = deps.map(d => '<div style="padding:6px 0;font-size:12px;color:var(--text-secondary);border-bottom:1px solid var(--border-color);display:flex;align-items:center;gap:8px"><span>&#128230;</span> ' + d + '</div>').join('');
-  },
-
-  fixIssue(idx) {
+  fixOne(idx) {
     const issue = this.issues[idx];
     if (!issue || !issue.fixable) return;
     const code = this.editor.getValue();
     const lines = code.split('\n');
-    if (issue.message.includes('var')) lines[issue.line - 1] = lines[issue.line - 1].replace(/var/, 'const');
-    else if (issue.message.includes('==')) lines[issue.line - 1] = lines[issue.line - 1].replace(/==(?!=)/g, '===');
-    else if (issue.message.includes('!=')) lines[issue.line - 1] = lines[issue.line - 1].replace(/!=(?!=)/g, '!==');
-    else if (issue.message.includes('console')) lines[issue.line - 1] = '';
-    else if (issue.message.includes('debugger')) lines[issue.line - 1] = '';
+    if (issue.msg.includes('var')) lines[issue.line - 1] = lines[issue.line - 1].replace(/\bvar\b/, 'const');
+    else if (issue.msg.includes('==')) lines[issue.line - 1] = lines[issue.line - 1].replace(/==(?!=)/g, '===');
+    else if (issue.msg.includes('!=')) lines[issue.line - 1] = lines[issue.line - 1].replace(/!=(?!=)/g, '!==');
+    else if (issue.msg.includes('console')) lines[issue.line - 1] = '';
+    else if (issue.msg.includes('debugger')) lines[issue.line - 1] = '';
     this.editor.setValue(lines.join('\n'));
     this.issues.splice(idx, 1);
-    this.updateIssuesPanel();
-    this.calculateScore();
-    this.showToast('Issue fixed!', 'success');
+    this.renderIssues();
+    this.calcScore();
+    this.showToast('Fixed!', 'ok');
   },
 
-  fixAllIssues() {
-    let fixed = 0;
-    for (let i = this.issues.length - 1; i >= 0; i--) {
-      if (this.issues[i].fixable) { this.fixIssue(i); fixed++; }
-    }
-    this.showToast('Fixed ' + fixed + ' issues', 'success');
-  },
-
-  clearIssues() {
-    this.issues = [];
-    this.updateIssuesPanel();
-    this.calculateScore();
-  },
-
+  // ===== CODE TOOLS =====
   beautifyCode() {
-    const code = this.editor.getValue();
-    const lang = this.files[this.currentFile].language;
-    let formatted = code;
+    const code = this.editor.getValue(), lang = this.files[this.currentFile].lang;
     try {
-      if (lang === 'javascript' || lang === 'typescript') formatted = js_beautify(code, { indent_size: 2, space_in_empty_paren: true });
-      else if (lang === 'html') formatted = html_beautify(code, { indent_size: 2 });
-      else if (lang === 'css' || lang === 'scss') formatted = css_beautify(code, { indent_size: 2 });
-      else if (lang === 'json') formatted = JSON.stringify(JSON.parse(code), null, 2);
-      this.editor.setValue(formatted);
-      this.showToast('Code beautified!', 'success');
-    } catch (e) { this.showToast('Format error: ' + e.message, 'error'); }
+      let out = code;
+      if (lang === 'javascript' || lang === 'typescript') out = js_beautify(code, { indent_size: 2 });
+      else if (lang === 'html') out = html_beautify(code, { indent_size: 2 });
+      else if (lang === 'css' || lang === 'scss') out = css_beautify(code, { indent_size: 2 });
+      else if (lang === 'json') out = JSON.stringify(JSON.parse(code), null, 2);
+      this.editor.setValue(out);
+      this.showToast('Beautified!', 'ok');
+    } catch(e) { this.showToast('Format error', 'err'); }
   },
 
   minifyCode() {
-    const code = this.editor.getValue();
-    const lang = this.files[this.currentFile].language;
-    if (lang === 'json') {
-      try { this.editor.setValue(JSON.stringify(JSON.parse(code))); this.showToast('JSON minified!', 'success'); }
-      catch (e) { this.showToast('Invalid JSON', 'error'); }
-      return;
-    }
-    let minified = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*/g, '').replace(/\s+/g, ' ').trim();
-    this.editor.setValue(minified);
-    this.showToast('Code minified!', 'success');
+    const code = this.editor.getValue(), lang = this.files[this.currentFile].lang;
+    if (lang === 'json') { try { this.editor.setValue(JSON.stringify(JSON.parse(code))); this.showToast('Minified!', 'ok'); } catch(e){} return; }
+    let min = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*/g, '').replace(/\s+/g, ' ').trim();
+    this.editor.setValue(min);
+    this.showToast('Minified!', 'ok');
   },
 
-  addComments() {
+  addJSDoc() {
     const code = this.editor.getValue();
     const lines = code.split('\n');
-    let commented = [];
-    lines.forEach((line) => {
-      const trimmed = line.trim();
-      if (/function\s+\w+|class\s+\w+/.test(trimmed)) {
-        const name = trimmed.match(/(?:function|class)\s+(\w+)/)?.[1] || 'item';
-        commented.push('/**');
-        commented.push(' * ' + name + ' - Auto-generated documentation');
-        commented.push(' * @description Add your description here');
-        commented.push(' */');
+    let out = [];
+    lines.forEach(line => {
+      const t = line.trim();
+      if (/function\s+\w+|const\s+\w+\s*=\s*\(/.test(t)) {
+        const name = (t.match(/(?:function|const)\s+(\w+)/) || ['','func'])[1];
+        out.push('/**');
+        out.push(' * ' + name + ' - Description here');
+        out.push(' * @returns {any}');
+        out.push(' */');
       }
-      commented.push(line);
+      out.push(line);
     });
-    this.editor.setValue(commented.join('\n'));
-    this.showToast('Documentation added!', 'success');
+    this.editor.setValue(out.join('\n'));
+    this.showToast('Docs added!', 'ok');
   },
 
   removeComments() {
-    const code = this.editor.getValue();
-    const cleaned = code.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\n/gm, '');
-    this.editor.setValue(cleaned);
-    this.showToast('Comments removed!', 'success');
+    let c = this.editor.getValue();
+    c = c.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\n/gm, '');
+    this.editor.setValue(c);
+    this.showToast('Comments removed!', 'ok');
   },
 
-  sortLines() {
-    const code = this.editor.getValue();
-    this.editor.setValue(code.split('\n').sort().join('\n'));
-    this.showToast('Lines sorted!', 'success');
-  },
+  sortLines() { this.editor.setValue(this.editor.getValue().split('\n').sort().join('\n')); this.showToast('Sorted!', 'ok'); },
 
   removeDuplicates() {
-    const code = this.editor.getValue();
-    const lines = code.split('\n');
+    const lines = this.editor.getValue().split('\n');
     const seen = new Set();
-    const unique = lines.filter(line => {
-      const trimmed = line.trim();
-      if (!trimmed || seen.has(trimmed)) return false;
-      seen.add(trimmed);
-      return true;
-    });
-    this.editor.setValue(unique.join('\n'));
-    this.showToast('Duplicates removed!', 'success');
+    this.editor.setValue(lines.filter(l => { const t = l.trim(); if (!t || seen.has(t)) return false; seen.add(t); return true; }).join('\n'));
+    this.showToast('Duplicates removed!', 'ok');
   },
 
-  toUpperCase() {
-    const selection = this.editor.getSelection();
-    const model = this.editor.getModel();
-    if (!selection.isEmpty()) {
-      const text = model.getValueInRange(selection);
-      this.editor.executeEdits('', [{ range: selection, text: text.toUpperCase() }]);
-    } else {
-      this.editor.setValue(this.editor.getValue().toUpperCase());
-    }
-  },
+  escapeString() { this.editor.setValue(JSON.stringify(this.editor.getValue())); this.showToast('Escaped!', 'ok'); },
 
-  toLowerCase() {
-    const selection = this.editor.getSelection();
-    const model = this.editor.getModel();
-    if (!selection.isEmpty()) {
-      const text = model.getValueInRange(selection);
-      this.editor.executeEdits('', [{ range: selection, text: text.toLowerCase() }]);
-    } else {
-      this.editor.setValue(this.editor.getValue().toLowerCase());
-    }
-  },
-
-  reverseText() {
-    const selection = this.editor.getSelection();
-    const model = this.editor.getModel();
-    if (!selection.isEmpty()) {
-      const text = model.getValueInRange(selection);
-      this.editor.executeEdits('', [{ range: selection, text: text.split('').reverse().join('') }]);
-    } else {
-      this.editor.setValue(this.editor.getValue().split('').reverse().join(''));
-    }
-  },
-
-  escapeString() {
-    this.editor.setValue(JSON.stringify(this.editor.getValue()));
-    this.showToast('String escaped!', 'success');
-  },
-
-  unescapeString() {
-    try {
-      this.editor.setValue(JSON.parse(this.editor.getValue()));
-      this.showToast('String unescaped!', 'success');
-    } catch (e) { this.showToast('Not a valid escaped string', 'error'); }
-  },
+  unescapeString() { try { this.editor.setValue(JSON.parse(this.editor.getValue())); this.showToast('Unescaped!', 'ok'); } catch(e){ this.showToast('Invalid', 'err'); } },
 
   extractUrls() {
-    const code = this.editor.getValue();
-    const urls = code.match(/https?:\/\/[^\s"<>]+/g) || [];
-    if (urls.length === 0) { this.showToast('No URLs found', 'error'); return; }
-    this.showModal('Extracted URLs',
-      '<div style="font-family:monospace;font-size:12px">' + urls.map(u => '<div style="padding:4px 0;color:var(--accent-primary)">' + u + '</div>').join('') + '</div>' +
-      '<button class="btn btn-primary" style="margin-top:12px" onclick="app.copyToClipboard(\'' + urls.join('\n').replace(/'/g, "\\'") + '\')">Copy All</button>'
-    );
+    const urls = this.editor.getValue().match(/https?:\/\/[^\s"<>]+/g) || [];
+    if (!urls.length) { this.showToast('No URLs found', 'err'); return; }
+    this.showModal('URLs Found', '<div style="font-family:monospace;font-size:12px;line-height:2;">' + urls.map(u => '<div style="color:var(--accent);word-break:break-all;">' + u + '</div>').join('') + '</div><button class="btn btn-primary" style="margin-top:12px;" onclick="app.copyToClipboard('' + urls.join('\n').replace(/'/g, "\'") + '')">Copy All</button>');
   },
 
+  // ===== RUN & PREVIEW =====
   runCode() {
-    const code = this.editor.getValue();
-    const lang = this.files[this.currentFile].language;
-    if (lang === 'html') this.showPreview(code);
-    else if (lang === 'javascript' || lang === 'typescript') this.runJavaScript(code);
-    else if (lang === 'markdown') this.showMarkdownPreview(code);
-    else this.showToast('Run not supported for this language', 'error');
+    const code = this.editor.getValue(), lang = this.files[this.currentFile].lang;
+    if (lang === 'html') { this.goto('preview'); this.refreshPreview(); }
+    else if (lang === 'javascript' || lang === 'typescript') this.runJS(code);
+    else if (lang === 'markdown') this.runMarkdown(code);
+    else this.showToast('Run not supported for ' + lang, 'err');
   },
 
-  runJavaScript(code) {
+  runJS(code) {
     this.consoleLogs = [];
     this.toggleConsole(true);
-    const originalLog = console.log, originalError = console.error, originalWarn = console.warn, originalInfo = console.info;
-    const addLog = (type, args) => {
-      const msg = args.map(a => typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)).join(' ');
-      this.consoleLogs.push({ type, msg });
-      this.updateConsole();
-    };
-    console.log = (...args) => addLog('log', args);
-    console.error = (...args) => addLog('error', args);
-    console.warn = (...args) => addLog('warn', args);
-    console.info = (...args) => addLog('info', args);
-    try {
-      const result = eval(code);
-      if (result !== undefined) console.log('Return value:', result);
-      this.showToast('Code executed successfully!', 'success');
-    } catch (e) {
-      console.error('Runtime Error:', e.message);
-      this.showToast('Runtime error: ' + e.message, 'error');
-    } finally {
-      console.log = originalLog; console.error = originalError; console.warn = originalWarn; console.info = originalInfo;
-    }
+    const orig = { log: console.log, err: console.error, warn: console.warn, info: console.info };
+    const add = (type, args) => { this.consoleLogs.push({ type, msg: args.map(a => typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)).join(' ') }); this.renderConsole(); };
+    console.log = (...a) => add('ok', a); console.error = (...a) => add('err', a); console.warn = (...a) => add('warn', a); console.info = (...a) => add('info', a);
+    try { const r = eval(code); if (r !== undefined) console.log('Return:', r); this.showToast('Executed!', 'ok'); }
+    catch(e) { console.error('Error:', e.message); this.showToast('Runtime error!', 'err'); }
+    finally { console.log = orig.log; console.error = orig.err; console.warn = orig.warn; console.info = orig.info; }
   },
 
-  showPreview(html) {
-    document.getElementById('previewFrame').srcdoc = html;
-    document.getElementById('editorPanel').style.display = 'none';
-    document.getElementById('previewPanel').classList.add('active');
-    this.showToast('Preview loaded!', 'success');
+  runMarkdown(md) {
+    if (typeof marked !== 'undefined') {
+      const html = '<style>body{font-family:system-ui,sans-serif;max-width:800px;margin:40px auto;padding:20px;line-height:1.7}</style>' + (typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(marked.parse(md)) : marked.parse(md));
+      document.getElementById('previewFrame').srcdoc = html;
+      this.goto('preview');
+    }
   },
 
   refreshPreview() {
-    document.getElementById('previewFrame').srcdoc = this.editor.getValue();
+    const lang = this.files[this.currentFile].lang;
+    if (lang === 'html') document.getElementById('previewFrame').srcdoc = this.editor.getValue();
+    else if (lang === 'markdown') this.runMarkdown(this.editor.getValue());
   },
 
-  openPreviewNewTab() {
-    const blob = new Blob([this.editor.getValue()], { type: 'text/html' });
-    const url = URL.createObjectURL(blob);
-    window.open(url, '_blank');
+  openPreviewTab() {
+    const blob = new Blob([document.getElementById('previewFrame').srcdoc || this.editor.getValue()], { type: 'text/html' });
+    window.open(URL.createObjectURL(blob), '_blank');
   },
 
-  showMarkdownPreview(md) {
-    if (typeof marked !== 'undefined') {
-      const html = marked.parse(md);
-      const sanitized = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(html) : html;
-      this.showPreview('<style>body{font-family:system-ui,sans-serif;max-width:800px;margin:40px auto;padding:20px;line-height:1.6}</style>' + sanitized);
-    }
+  togglePreview() {
+    if (document.getElementById('scr-preview').classList.contains('active')) this.goto('editor');
+    else { this.refreshPreview(); this.goto('preview'); }
   },
 
   toggleConsole(force) {
-    const panel = document.getElementById('consolePanel');
-    if (force === true) panel.classList.add('active');
-    else if (force === false) panel.classList.remove('active');
-    else panel.classList.toggle('active');
+    const d = document.getElementById('consoleDrawer');
+    if (force === true) d.classList.add('open');
+    else if (force === false) d.classList.remove('open');
+    else d.classList.toggle('open');
   },
 
-  updateConsole() {
-    const output = document.getElementById('consoleOutput');
-    output.innerHTML = this.consoleLogs.map(log =>
-      '<div class="console-line ' + log.type + '"><span style="color:var(--text-muted);margin-right:8px">[' + log.type.toUpperCase() + ']</span>' + log.msg + '</div>'
-    ).join('');
-    output.scrollTop = output.scrollHeight;
+  renderConsole() {
+    const box = document.getElementById('consoleBody');
+    box.innerHTML = this.consoleLogs.map(l => '<div class="console-line ' + l.type + '"><span style="color:var(--text3);margin-right:8px;">[' + l.type.toUpperCase() + ']</span>' + l.msg + '</div>').join('');
+    box.scrollTop = box.scrollHeight;
   },
 
-  clearConsole() {
-    this.consoleLogs = [];
-    document.getElementById('consoleOutput').innerHTML = '';
-  },
+  clearConsole() { this.consoleLogs = []; document.getElementById('consoleBody').innerHTML = ''; },
 
-  switchTool(tool) {
-    const titles = {
-      editor: ['Smart Editor', 'Advanced multi-language code editor with real-time analysis'],
-      analyzer: ['Code Analyzer', 'Deep static analysis with 50+ checks'],
-      fixer: ['Auto Fixer', 'One-click fix for detected issues'],
-      formatter: ['Code Formatter', 'Beautify and minify your code'],
-      preview: ['Live Preview', 'Real-time HTML/CSS/JS preview'],
-      htmljsx: ['HTML ↔ JSX', 'Convert between HTML and JSX'],
-      cssjs: ['CSS ↔ JS', 'Convert CSS to JS objects and back'],
-      jsonyaml: ['JSON ↔ YAML', 'Convert between JSON and YAML'],
-      csvjson: ['CSV ↔ JSON', 'Convert between CSV and JSON'],
-      password: ['Password Generator', 'Generate secure passwords'],
-      qr: ['QR Code Generator', 'Generate QR codes from text'],
-      lorem: ['Lorem Ipsum', 'Generate placeholder text'],
-      hash: ['Hash Generator', 'Generate MD5, SHA1, SHA256 hashes'],
-      regex: ['Regex Tester', 'Test and validate regular expressions'],
-      base64: ['Base64', 'Encode and decode Base64'],
-      jwt: ['JWT Decoder', 'Decode JWT tokens'],
-      diff: ['Diff Compare', 'Compare two code snippets'],
-      security: ['Security Scan', 'Scan for vulnerabilities'],
-      seo: ['SEO Analyzer', 'Analyze HTML for SEO'],
-      a11y: ['Accessibility', 'Check accessibility compliance']
+  // ===== CONVERTERS =====
+  showConverter(type) {
+    const map = {
+      htmljsx: ['HTML to JSX', 'htmlInput', 'jsxOutput', 'app.doHtmlToJsx()', 'app.doJsxToHtml()'],
+      cssjs: ['CSS to JS', 'cssInput', 'jsOutput', 'app.doCssToJs()', 'app.doJsToCss()'],
+      jsonyaml: ['JSON to YAML', 'jsonInput', 'yamlOutput', 'app.doJsonToYaml()', 'app.doYamlToJson()'],
+      csvjson: ['CSV to JSON', 'csvInput', 'jsonOutput', 'app.doCsvToJson()', 'app.doJsonToCsv()']
     };
-    const info = titles[tool] || ['Tool', 'Description'];
-    document.getElementById('pageTitle').textContent = info[0];
-    document.getElementById('pageDesc').textContent = info[1];
-    if (tool === 'htmljsx') this.showHTMLJSXConverter();
-    else if (tool === 'cssjs') this.showCSSJSConverter();
-    else if (tool === 'jsonyaml') this.showJSONYAMLConverter();
-    else if (tool === 'csvjson') this.showCSVJSONConverter();
-    else if (tool === 'password') this.showPasswordGenerator();
-    else if (tool === 'qr') this.showQRGenerator();
-    else if (tool === 'lorem') this.showLoremGenerator();
-    else if (tool === 'hash') this.showHashGenerator();
-    else if (tool === 'regex') this.showRegexTester();
-    else if (tool === 'base64') this.showBase64Tool();
-    else if (tool === 'jwt') this.showJWTDecoder();
-    else if (tool === 'diff') this.showDiffTool();
-    else if (tool === 'security') { this.switchPanel('analysis'); this.analyzeCode(); }
-    else if (tool === 'seo') { this.switchPanel('analysis'); this.analyzeCode(); }
-    else if (tool === 'a11y') { this.switchPanel('analysis'); this.analyzeCode(); }
-    else if (tool === 'preview') this.runCode();
-    else if (tool === 'analyzer') this.switchPanel('analysis');
-    else if (tool === 'fixer') this.switchPanel('issues');
-    else if (tool === 'formatter') this.switchPanel('tools');
-  },
-
-  showHTMLJSXConverter() {
-    this.showModal('HTML ↔ JSX Converter',
-      '<div class="input-group"><label class="input-label">Input</label><textarea class="input-field" id="convInput" rows="6" placeholder="Paste HTML or JSX here..."></textarea></div>' +
-      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.convertHTMLtoJSX()">HTML → JSX</button><button class="btn btn-primary" onclick="app.convertJSXtoHTML()">JSX → HTML</button></div>' +
-      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="convOutput" rows="6" readonly></textarea></div>'
+    const [title, inp, out, fn1, fn2] = map[type];
+    this.showModal(title,
+      '<div style="margin-bottom:12px;"><label class="inp-label">Input</label><textarea class="inp" id="' + inp + '" rows="5" placeholder="Paste code here..."></textarea></div>' +
+      '<div style="display:flex;gap:8px;margin-bottom:12px;"><button class="btn btn-primary" style="flex:1;" onclick="' + fn1 + '">Convert A &rarr; B</button><button class="btn btn-primary" style="flex:1;" onclick="' + fn2 + '">Convert B &rarr; A</button></div>' +
+      '<div><label class="inp-label">Output</label><textarea class="inp" id="' + out + '" rows="5" readonly></textarea></div>' +
+      '<button class="btn" style="margin-top:8px;" onclick="app.copyToClipboard(document.getElementById(\'' + out + '\').value)">Copy Output</button>'
     );
   },
 
-  convertHTMLtoJSX() {
-    let html = document.getElementById('convInput').value;
-    html = html.replace(/class=/g, 'className=').replace(/for=/g, 'htmlFor=')
-      .replace(/\bstyle="([^"]*)"/g, function(m, styles) {
-        const obj = {};
-        styles.split(';').forEach(function(s) { const p = s.split(':'); if (p[0] && p[1]) obj[p[0].trim()] = p[1].trim(); });
-        return 'style={' + JSON.stringify(obj).replace(/"/g, "'") + '}';
-      })
-      .replace(/\b(\w+)-(\w+)=/g, '$1$2=')
-      .replace(/<!--[\s\S]*?-->/g, '{/* $& */}');
-    document.getElementById('convOutput').value = html;
+  doHtmlToJsx() {
+    let h = document.getElementById('htmlInput').value;
+    h = h.replace(/class=/g, 'className=').replace(/for=/g, 'htmlFor=').replace(/style="([^"]*)"/g, (m, s) => { const o = {}; s.split(';').forEach(p => { const [k, v] = p.split(':'); if (k && v) o[k.trim()] = v.trim(); }); return 'style={' + JSON.stringify(o).replace(/"/g, "'") + '}'; }).replace(/(\w+)-(\w+)=/g, '$1$2=').replace(/<!--[\s\S]*?-->/g, '{/* $& */}');
+    document.getElementById('jsxOutput').value = h;
   },
-
-  convertJSXtoHTML() {
-    let jsx = document.getElementById('convInput').value;
-    jsx = jsx.replace(/className=/g, 'class=').replace(/htmlFor=/g, 'for=')
-      .replace(/\{\/\*\s*([\s\S]*?)\s*\*\/\}/g, '<!--$1-->')
-      .replace(/style=\{\{([^}]+)\}\}/g, function(m, obj) {
-        try {
-          const parsed = new Function('return ' + obj.replace(/'/g, '"'))();
-          const styles = Object.entries(parsed).map(function([k, v]) { return k.replace(/[A-Z]/g, function(m) { return '-' + m.toLowerCase(); }) + ':' + v; }).join(';');
-          return 'style="' + styles + '"';
-        } catch(e) { return m; }
-      });
-    document.getElementById('convOutput').value = jsx;
+  doJsxToHtml() {
+    let j = document.getElementById('htmlInput').value;
+    j = j.replace(/className=/g, 'class=').replace(/htmlFor=/g, 'for=').replace(/\{\/\*\s*([\s\S]*?)\s*\*\/\}/g, '<!--$1-->').replace(/style=\{\{([^}]+)\}\}/g, (m, o) => { try { const p = new Function('return ' + o.replace(/'/g, '"'))(); const s = Object.entries(p).map(([k, v]) => k.replace(/[A-Z]/g, m => '-' + m.toLowerCase()) + ':' + v).join(';'); return 'style="' + s + '"'; } catch(e) { return m; } });
+    document.getElementById('jsxOutput').value = j;
   },
-
-  showCSSJSConverter() {
-    this.showModal('CSS ↔ JS Converter',
-      '<div class="input-group"><label class="input-label">Input</label><textarea class="input-field" id="cssInput" rows="6" placeholder="Paste CSS here..."></textarea></div>' +
-      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.convertCSStoJS()">CSS → JS</button><button class="btn btn-primary" onclick="app.convertJStoCSS()">JS → CSS</button></div>' +
-      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="cssOutput" rows="6" readonly></textarea></div>'
-    );
-  },
-
-  convertCSStoJS() {
+  doCssToJs() {
     const css = document.getElementById('cssInput').value;
-    const lines = css.split('\n');
-    let result = 'const styles = {\n';
-    lines.forEach(function(line) {
-      const trimmed = line.trim();
-      if (trimmed.endsWith('{')) {
-        const sel = trimmed.replace(/[.{#]/, '').replace(' {', '');
-        result += '  ' + sel + ': {\n';
-      } else if (trimmed.includes(':') && !trimmed.endsWith('{')) {
-        const parts = trimmed.split(':');
-        const jsProp = parts[0].trim().replace(/-([a-z])/g, function(m, l) { return l.toUpperCase(); });
-        result += '    ' + jsProp + ': \'' + parts[1].replace(';', '').trim() + '\',\n';
-      } else if (trimmed === '}') {
-        result += '  },\n';
-      }
-    });
-    result += '};';
-    document.getElementById('cssOutput').value = result;
+    let r = 'const styles = {
+'; let cur = '';
+    css.split('\n').forEach(l => { const t = l.trim(); if (t.endsWith('{')) { cur = t.replace(/[.{#]/, '').replace(' {', ''); r += '  ' + cur + ': {
+'; } else if (t.includes(':') && !t.endsWith('{')) { const [p, v] = t.split(':'); r += '    ' + p.trim().replace(/-([a-z])/g, (_, l) => l.toUpperCase()) + ': \'' + v.replace(';', '').trim() + '\',
+'; } else if (t === '}') r += '  },
+'; });
+    r += '};';
+    document.getElementById('jsOutput').value = r;
+  },
+  doJsToCss() {
+    try { const js = document.getElementById('cssInput').value; const obj = new Function('return ' + js.replace(/const\s+\w+\s*=\s*/, '').replace(/;\s*$/, ''))(); let css = ''; for (const sel in obj) { css += '.' + sel + ' {
+'; for (const p in obj[sel]) css += '  ' + p.replace(/[A-Z]/g, m => '-' + m.toLowerCase()) + ': ' + obj[sel][p] + ';
+'; css += '}
+
+'; } document.getElementById('jsOutput').value = css; } catch(e) { document.getElementById('jsOutput').value = 'Error: ' + e.message; }
+  },
+  doJsonToYaml() { try { document.getElementById('yamlOutput').value = this.toYaml(JSON.parse(document.getElementById('jsonInput').value)); } catch(e) { document.getElementById('yamlOutput').value = 'Invalid JSON'; } },
+  doYamlToJson() { try { document.getElementById('yamlOutput').value = JSON.stringify(this.fromYaml(document.getElementById('jsonInput').value), null, 2); } catch(e) { document.getElementById('yamlOutput').value = 'Invalid YAML'; } },
+  toYaml(obj, i) { i = i || 0; const s = '  '.repeat(i); if (obj === null) return 'null'; if (typeof obj === 'string') return obj.includes(':') ? '"' + obj + '"' : obj; if (typeof obj === 'number' || typeof obj === 'boolean') return String(obj); if (Array.isArray(obj)) return obj.map(v => s + '- ' + this.toYaml(v, i + 1).trim()).join('\n'); return Object.keys(obj).map(k => { const v = obj[k]; if (typeof v === 'object' && v !== null) return s + k + ':\n' + this.toYaml(v, i + 1); return s + k + ': ' + this.toYaml(v, 0); }).join('\n'); },
+  fromYaml(yaml) { const lines = yaml.split('\n').filter(l => l.trim()); const res = {}; const stack = [{ obj: res, indent: -1 }]; lines.forEach(line => { const indent = line.search(/\S/); const t = line.trim(); if (t.includes(':')) { const ci = t.indexOf(':'); const k = t.substring(0, ci).trim(); const v = t.substring(ci + 1).trim(); while (stack.length > 1 && stack[stack.length - 1].indent >= indent) stack.pop(); const p = stack[stack.length - 1].obj; if (!v) { p[k] = {}; stack.push({ obj: p[k], indent }); } else { try { p[k] = JSON.parse(v); } catch { p[k] = v; } } } }); return res; },
+  doCsvToJson() { const csv = document.getElementById('csvInput').value.trim(); const lines = csv.split('\n'); const heads = lines[0].split(',').map(h => h.trim()); const out = []; for (let i = 1; i < lines.length; i++) { const vals = lines[i].split(',').map(v => v.trim()); const obj = {}; heads.forEach((h, j) => { let v = vals[j] || ''; if (!isNaN(v) && v !== '') v = Number(v); else if (v === 'true') v = true; else if (v === 'false') v = false; obj[h] = v; }); out.push(obj); } document.getElementById('jsonOutput').value = JSON.stringify(out, null, 2); },
+  doJsonToCsv() { try { const data = JSON.parse(document.getElementById('csvInput').value); if (!Array.isArray(data) || !data.length) throw new Error('Need array'); const heads = Object.keys(data[0]); let csv = heads.join(',') + '\n'; data.forEach(row => { csv += heads.map(h => { const v = row[h]; if (v == null) return ''; const s = String(v); if (s.includes(',') || s.includes('"')) return '"' + s.replace(/"/g, '""') + '"'; return s; }).join(',') + '\n'; }); document.getElementById('jsonOutput').value = csv; } catch(e) { document.getElementById('jsonOutput').value = 'Error: ' + e.message; } },
+
+  // ===== GENERATORS =====
+  showTool(type) {
+    const tools = {
+      password: () => this.showModal('Password Generator',
+        '<div style="margin-bottom:12px;"><label class="inp-label">Length: <span id="pl">16</span></label><input type="range" class="inp" id="plen" min="8" max="64" value="16" oninput="document.getElementById('pl').textContent=this.value"></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">' +
+        '<label style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text2);"><input type="checkbox" id="pup" checked> ABC</label>' +
+        '<label style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text2);"><input type="checkbox" id="plo" checked> abc</label>' +
+        '<label style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text2);"><input type="checkbox" id="pnum" checked> 123</label>' +
+        '<label style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text2);"><input type="checkbox" id="psym" checked> !@#</label></div>' +
+        '<button class="btn btn-primary" style="margin-bottom:12px;" onclick="app.genPass()">Generate</button>' +
+        '<div style="display:flex;gap:8px;"><input type="text" class="inp" id="pout" readonly style="flex:1;font-family:monospace;"><button class="icon-btn" onclick="app.copyToClipboard(document.getElementById('pout').value)">&#128203;</button></div>' +
+        '<div id="pstr" style="margin-top:8px;font-size:12px;font-weight:700;"></div>'),
+      qr: () => this.showModal('QR Code Generator',
+        '<div style="margin-bottom:12px;"><label class="inp-label">Text or URL</label><input type="text" class="inp" id="qtxt" placeholder="Enter text..."></div>' +
+        '<button class="btn btn-primary" style="margin-bottom:12px;" onclick="app.genQR()">Generate QR</button>' +
+        '<div id="qout" style="text-align:center;"></div>'),
+      lorem: () => this.showModal('Lorem Ipsum',
+        '<div style="margin-bottom:12px;"><label class="inp-label">Paragraphs: <span id="ll">3</span></label><input type="range" class="inp" id="lnum" min="1" max="10" value="3" oninput="document.getElementById('ll').textContent=this.value"></div>' +
+        '<button class="btn btn-primary" style="margin-bottom:12px;" onclick="app.genLorem()">Generate</button>' +
+        '<textarea class="inp" id="lout" rows="6" readonly></textarea>' +
+        '<button class="btn" style="margin-top:8px;" onclick="app.copyToClipboard(document.getElementById('lout').value)">Copy</button>'),
+      hash: () => this.showModal('Hash Generator',
+        '<div style="margin-bottom:12px;"><label class="inp-label">Input</label><textarea class="inp" id="htxt" rows="3"></textarea></div>' +
+        '<div style="display:flex;gap:8px;margin-bottom:12px;"><button class="btn btn-primary" style="flex:1;" onclick="app.genHash('md5')">MD5</button><button class="btn btn-primary" style="flex:1;" onclick="app.genHash('sha1')">SHA1</button><button class="btn btn-primary" style="flex:1;" onclick="app.genHash('sha256')">SHA256</button></div>' +
+        '<div class="inp" id="hout" style="word-break:break-all;font-family:monospace;min-height:48px;display:flex;align-items:center;"></div>' +
+        '<button class="btn" style="margin-top:8px;" onclick="app.copyToClipboard(document.getElementById('hout').textContent)">Copy</button>'),
+      regex: () => this.showModal('Regex Tester',
+        '<div style="margin-bottom:8px;"><label class="inp-label">Pattern</label><input type="text" class="inp" id="rpat" placeholder="e.g. [a-z]+"></div>' +
+        '<div style="margin-bottom:8px;"><label class="inp-label">Flags</label><input type="text" class="inp" id="rflags" value="g" placeholder="gi"></div>' +
+        '<div style="margin-bottom:12px;"><label class="inp-label">Test String</label><textarea class="inp" id="rtxt" rows="3"></textarea></div>' +
+        '<button class="btn btn-primary" style="margin-bottom:12px;" onclick="app.testRegex()">Test</button>' +
+        '<div id="rout"></div>'),
+      base64: () => this.showModal('Base64',
+        '<div style="margin-bottom:12px;"><label class="inp-label">Input</label><textarea class="inp" id="b64in" rows="3"></textarea></div>' +
+        '<div style="display:flex;gap:8px;margin-bottom:12px;"><button class="btn btn-primary" style="flex:1;" onclick="app.b64enc()">Encode</button><button class="btn btn-primary" style="flex:1;" onclick="app.b64dec()">Decode</button></div>' +
+        '<textarea class="inp" id="b64out" rows="3" readonly></textarea>' +
+        '<button class="btn" style="margin-top:8px;" onclick="app.copyToClipboard(document.getElementById('b64out').value)">Copy</button>'),
+      jwt: () => this.showModal('JWT Decoder',
+        '<div style="margin-bottom:12px;"><label class="inp-label">JWT Token</label><textarea class="inp" id="jwttok" rows="3" placeholder="eyJhbGciOiJIUzI1NiIs..."></textarea></div>' +
+        '<button class="btn btn-primary" style="margin-bottom:12px;" onclick="app.decJWT()">Decode</button>' +
+        '<div id="jwtout" style="font-family:monospace;font-size:12px;"></div>'),
+      diff: () => this.showModal('Diff Compare',
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">' +
+        '<div><label class="inp-label">Original</label><textarea class="inp" id="d1" rows="5"></textarea></div>' +
+        '<div><label class="inp-label">Modified</label><textarea class="inp" id="d2" rows="5"></textarea></div></div>' +
+        '<button class="btn btn-primary" style="margin-bottom:12px;" onclick="app.doDiff()">Compare</button>' +
+        '<div id="dout" style="max-height:300px;overflow-y:auto;"></div>')
+    };
+    if (tools[type]) tools[type]();
   },
 
-  convertJStoCSS() {
-    const js = document.getElementById('cssInput').value;
-    try {
-      const obj = new Function('return ' + js.replace(/const\s+\w+\s*=\s*/, '').replace(/;\s*$/, ''))();
-      let css = '';
-      for (const selector in obj) {
-        css += '.' + selector + ' {\n';
-        for (const prop in obj[selector]) {
-          const cssProp = prop.replace(/[A-Z]/g, function(m) { return '-' + m.toLowerCase(); });
-          css += '  ' + cssProp + ': ' + obj[selector][prop] + ';\n';
-        }
-        css += '}\n\n';
-      }
-      document.getElementById('cssOutput').value = css;
-    } catch (e) { document.getElementById('cssOutput').value = 'Error: ' + e.message; }
+  genPass() {
+    const len = parseInt(document.getElementById('plen').value);
+    const up = document.getElementById('pup').checked, lo = document.getElementById('plo').checked, num = document.getElementById('pnum').checked, sym = document.getElementById('psym').checked;
+    let chars = ''; if (up) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; if (lo) chars += 'abcdefghijklmnopqrstuvwxyz'; if (num) chars += '0123456789'; if (sym) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+    if (!chars) { document.getElementById('pout').value = 'Select options'; return; }
+    let pass = ''; const arr = new Uint32Array(len); crypto.getRandomValues(arr); for (let i = 0; i < len; i++) pass += chars[arr[i] % chars.length];
+    document.getElementById('pout').value = pass;
+    let s = 0; if (len >= 12) s++; if (len >= 16) s++; if (up && lo) s++; if (num) s++; if (sym) s++;
+    const lbl = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
+    const col = ['var(--danger)', 'var(--warn)', 'var(--warn)', 'var(--success)', 'var(--success)', 'var(--accent)'];
+    document.getElementById('pstr').innerHTML = 'Strength: <span style="color:' + col[s] + '">' + lbl[s] + '</span>';
   },
 
-  showJSONYAMLConverter() {
-    this.showModal('JSON ↔ YAML Converter',
-      '<div class="input-group"><label class="input-label">Input</label><textarea class="input-field" id="jsonyamlInput" rows="6" placeholder="Paste JSON or YAML..."></textarea></div>' +
-      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.convertJSONtoYAML()">JSON → YAML</button><button class="btn btn-primary" onclick="app.convertYAMLtoJSON()">YAML → JSON</button></div>' +
-      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="jsonyamlOutput" rows="6" readonly></textarea></div>'
-    );
+  genQR() {
+    const text = document.getElementById('qtxt').value;
+    if (!text) { this.showToast('Enter text', 'err'); return; }
+    const box = document.getElementById('qout'); box.innerHTML = '';
+    new QRCode(box, { text, width: 200, height: 200, colorDark: '#00d4ff', colorLight: '#00000000' });
   },
 
-  convertJSONtoYAML() {
-    try {
-      const obj = JSON.parse(document.getElementById('jsonyamlInput').value);
-      document.getElementById('jsonyamlOutput').value = this.toYAML(obj);
-    } catch (e) { document.getElementById('jsonyamlOutput').value = 'Invalid JSON: ' + e.message; }
+  genLorem() {
+    const count = parseInt(document.getElementById('lnum').value);
+    const words = ['lorem','ipsum','dolor','sit','amet','consectetur','adipiscing','elit','sed','do','eiusmod','tempor','incididunt','ut','labore','et','dolore','magna','aliqua','enim','ad','minim','veniam','quis','nostrud','exercitation','ullamco','laboris','nisi','aliquip','ex','ea','commodo','consequat','duis','aute','irure','in','reprehenderit','voluptate','velit','esse','cillum','eu','fugiat','nulla','pariatur','excepteur','sint','occaecat','cupidatat','non','proident','sunt','culpa','qui','officia','deserunt','mollit','anim','id','est','laborum'];
+    let out = ''; for (let i = 0; i < count; i++) { let p = ''; for (let j = 0; j < 50; j++) p += words[Math.floor(Math.random() * words.length)] + ' '; out += p.trim() + '.\n\n'; }
+    document.getElementById('lout').value = out.trim();
   },
 
-  convertYAMLtoJSON() {
-    try {
-      const obj = this.fromYAML(document.getElementById('jsonyamlInput').value);
-      document.getElementById('jsonyamlOutput').value = JSON.stringify(obj, null, 2);
-    } catch (e) { document.getElementById('jsonyamlOutput').value = 'Invalid YAML: ' + e.message; }
-  },
-
-  toYAML(obj, indent) {
-    indent = indent || 0;
-    const spaces = '  '.repeat(indent);
-    if (obj === null) return 'null';
-    if (typeof obj === 'string') return obj.includes(':') ? '"' + obj + '"' : obj;
-    if (typeof obj === 'number' || typeof obj === 'boolean') return String(obj);
-    if (Array.isArray(obj)) {
-      return obj.map(function(item) { return spaces + '- ' + this.toYAML(item, indent + 1).trim(); }, this).join('\n');
-    }
-    return Object.keys(obj).map(function(k) {
-      const v = obj[k];
-      if (typeof v === 'object' && v !== null) return spaces + k + ':\n' + this.toYAML(v, indent + 1);
-      return spaces + k + ': ' + this.toYAML(v, 0);
-    }, this).join('\n');
-  },
-
-  fromYAML(yaml) {
-    const lines = yaml.split('\n').filter(function(l) { return l.trim(); });
-    const result = {};
-    const stack = [{ obj: result, indent: -1 }];
-    lines.forEach(function(line) {
-      const indent = line.search(/\S/);
-      const trimmed = line.trim();
-      if (trimmed.startsWith('- ')) {
-        const val = trimmed.substring(2);
-        const parent = stack[stack.length - 1].obj;
-        if (!Array.isArray(parent)) { /* handle array start */ }
-        try { parent.push(JSON.parse(val)); } catch { parent.push(val); }
-      } else if (trimmed.includes(':')) {
-        const colonIdx = trimmed.indexOf(':');
-        const key = trimmed.substring(0, colonIdx).trim();
-        const val = trimmed.substring(colonIdx + 1).trim();
-        while (stack.length > 1 && stack[stack.length - 1].indent >= indent) stack.pop();
-        const parent = stack[stack.length - 1].obj;
-        if (!val) { parent[key] = {}; stack.push({ obj: parent[key], indent: indent }); }
-        else { try { parent[key] = JSON.parse(val); } catch { parent[key] = val; } }
-      }
-    });
-    return result;
-  },
-
-  showCSVJSONConverter() {
-    this.showModal('CSV ↔ JSON Converter',
-      '<div class="input-group"><label class="input-label">Input</label><textarea class="input-field" id="csvInput" rows="6" placeholder="Paste CSV or JSON..."></textarea></div>' +
-      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.convertCSVtoJSON()">CSV → JSON</button><button class="btn btn-primary" onclick="app.convertJSONtoCSV()">JSON → CSV</button></div>' +
-      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="csvOutput" rows="6" readonly></textarea></div>'
-    );
-  },
-
-  convertCSVtoJSON() {
-    const csv = document.getElementById('csvInput').value.trim();
-    const lines = csv.split('\n');
-    const headers = lines[0].split(',').map(function(h) { return h.trim(); });
-    const result = [];
-    for (let i = 1; i < lines.length; i++) {
-      const values = lines[i].split(',').map(function(v) { return v.trim(); });
-      const obj = {};
-      headers.forEach(function(h, idx) {
-        let val = values[idx] || '';
-        if (!isNaN(val) && val !== '') val = Number(val);
-        else if (val === 'true') val = true;
-        else if (val === 'false') val = false;
-        obj[h] = val;
-      });
-      result.push(obj);
-    }
-    document.getElementById('csvOutput').value = JSON.stringify(result, null, 2);
-  },
-
-  convertJSONtoCSV() {
-    try {
-      const data = JSON.parse(document.getElementById('csvInput').value);
-      if (!Array.isArray(data) || data.length === 0) throw new Error('JSON must be an array of objects');
-      const headers = Object.keys(data[0]);
-      let csv = headers.join(',') + '\n';
-      data.forEach(function(row) {
-        csv += headers.map(function(h) {
-          const val = row[h];
-          if (val === null || val === undefined) return '';
-          const str = String(val);
-          if (str.includes(',') || str.includes('"')) return '"' + str.replace(/"/g, '""') + '"';
-          return str;
-        }).join(',') + '\n';
-      });
-      document.getElementById('csvOutput').value = csv;
-    } catch (e) { document.getElementById('csvOutput').value = 'Error: ' + e.message; }
-  },
-
-
-  showPasswordGenerator() {
-    this.showModal('Password Generator',
-      '<div class="input-group"><label class="input-label">Length: <span id="passLen">16</span></label>' +
-      '<input type="range" class="input-field" id="passLength" min="8" max="64" value="16" oninput="document.getElementById(\'passLen\').textContent=this.value"></div>' +
-      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">' +
-      '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><input type="checkbox" id="passUpper" checked> Uppercase</label>' +
-      '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><input type="checkbox" id="passLower" checked> Lowercase</label>' +
-      '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><input type="checkbox" id="passNumbers" checked> Numbers</label>' +
-      '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><input type="checkbox" id="passSymbols" checked> Symbols</label></div>' +
-      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.generatePassword()">Generate Password</button>' +
-      '<div class="input-group"><label class="input-label">Generated Password</label>' +
-      '<div style="display:flex;gap:8px"><input type="text" class="input-field" id="passResult" readonly style="flex:1;font-family:monospace">' +
-      '<button class="btn" onclick="app.copyToClipboard(document.getElementById(\'passResult\').value)">Copy</button></div></div>' +
-      '<div id="passStrength" style="margin-top:10px;font-size:12px;font-weight:600"></div>'
-    );
-  },
-
-  generatePassword() {
-    const length = parseInt(document.getElementById('passLength').value);
-    const useUpper = document.getElementById('passUpper').checked;
-    const useLower = document.getElementById('passLower').checked;
-    const useNumbers = document.getElementById('passNumbers').checked;
-    const useSymbols = document.getElementById('passSymbols').checked;
-    let chars = '';
-    if (useUpper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    if (useLower) chars += 'abcdefghijklmnopqrstuvwxyz';
-    if (useNumbers) chars += '0123456789';
-    if (useSymbols) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
-    if (!chars) { document.getElementById('passResult').value = 'Select at least one option'; return; }
-    let password = '';
-    const array = new Uint32Array(length);
-    crypto.getRandomValues(array);
-    for (let i = 0; i < length; i++) password += chars[array[i] % chars.length];
-    document.getElementById('passResult').value = password;
-    let strength = 0;
-    if (length >= 12) strength++;
-    if (length >= 16) strength++;
-    if (useUpper && useLower) strength++;
-    if (useNumbers) strength++;
-    if (useSymbols) strength++;
-    const labels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
-    const colors = ['#ef4444', '#f59e0b', '#f59e0b', '#10b981', '#10b981', '#00d4ff'];
-    document.getElementById('passStrength').innerHTML = 'Strength: <span style="color:' + colors[strength] + '">' + labels[strength] + '</span>';
-  },
-
-  showQRGenerator() {
-    this.showModal('QR Code Generator',
-      '<div class="input-group"><label class="input-label">Text / URL</label><input type="text" class="input-field" id="qrInput" placeholder="Enter text or URL..."></div>' +
-      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.generateQR()">Generate QR Code</button>' +
-      '<div id="qrOutput" style="text-align:center;padding:20px"></div>'
-    );
-  },
-
-  generateQR() {
-    const text = document.getElementById('qrInput').value;
-    if (!text) { this.showToast('Enter text first', 'error'); return; }
-    const container = document.getElementById('qrOutput');
-    container.innerHTML = '';
-    new QRCode(container, { text: text, width: 200, height: 200, colorDark: '#00d4ff', colorLight: '#00000000' });
-  },
-
-  showLoremGenerator() {
-    this.showModal('Lorem Ipsum Generator',
-      '<div class="input-group"><label class="input-label">Paragraphs: <span id="loremCount">3</span></label>' +
-      '<input type="range" class="input-field" id="loremNum" min="1" max="10" value="3" oninput="document.getElementById(\'loremCount\').textContent=this.value"></div>' +
-      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.generateLorem()">Generate</button>' +
-      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="loremOutput" rows="8" readonly></textarea></div>' +
-      '<button class="btn" onclick="app.copyToClipboard(document.getElementById(\'loremOutput\').value)">Copy</button>'
-    );
-  },
-
-  generateLorem() {
-    const count = parseInt(document.getElementById('loremNum').value);
-    const words = ['lorem','ipsum','dolor','sit','amet','consectetur','adipiscing','elit','sed','do','eiusmod','tempor','incididunt','ut','labore','et','dolore','magna','aliqua','ut','enim','ad','minim','veniam','quis','nostrud','exercitation','ullamco','laboris','nisi','ut','aliquip','ex','ea','commodo','consequat','duis','aute','irure','dolor','in','reprehenderit','in','voluptate','velit','esse','cillum','dolore','eu','fugiat','nulla','pariatur','excepteur','sint','occaecat','cupidatat','non','proident','sunt','in','culpa','qui','officia','deserunt','mollit','anim','id','est','laborum'];
-    let result = '';
-    for (let i = 0; i < count; i++) {
-      let para = '';
-      for (let j = 0; j < 50; j++) para += words[Math.floor(Math.random() * words.length)] + ' ';
-      result += para.trim() + '.\n\n';
-    }
-    document.getElementById('loremOutput').value = result.trim();
-  },
-
-  showHashGenerator() {
-    this.showModal('Hash Generator',
-      '<div class="input-group"><label class="input-label">Input Text</label><textarea class="input-field" id="hashInput" rows="3" placeholder="Enter text to hash..."></textarea></div>' +
-      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.generateHash(\'md5\')">MD5</button>' +
-      '<button class="btn btn-primary" onclick="app.generateHash(\'sha1\')">SHA1</button>' +
-      '<button class="btn btn-primary" onclick="app.generateHash(\'sha256\')">SHA256</button></div>' +
-      '<div class="input-group"><label class="input-label">Hash Output</label><div class="input-field" id="hashOutput" style="font-family:monospace;word-break:break-all"></div></div>'
-    );
-  },
-
-  generateHash(algo) {
-    const text = document.getElementById('hashInput').value;
-    if (!text) { this.showToast('Enter text first', 'error'); return; }
-    let hash;
-    if (algo === 'md5') hash = CryptoJS.MD5(text).toString();
-    else if (algo === 'sha1') hash = CryptoJS.SHA1(text).toString();
-    else hash = CryptoJS.SHA256(text).toString();
-    document.getElementById('hashOutput').textContent = hash;
-  },
-
-  showRegexTester() {
-    this.showModal('Regex Tester',
-      '<div class="input-group"><label class="input-label">Pattern</label><input type="text" class="input-field" id="regexPattern" placeholder="Enter regex pattern..."></div>' +
-      '<div class="input-group"><label class="input-label">Flags (e.g. gi)</label><input type="text" class="input-field" id="regexFlags" value="g" placeholder="flags"></div>' +
-      '<div class="input-group"><label class="input-label">Test String</label><textarea class="input-field" id="regexText" rows="4" placeholder="Enter test string..."></textarea></div>' +
-      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.testRegex()">Test Regex</button>' +
-      '<div id="regexResult" style="font-size:12px"></div>'
-    );
+  genHash(algo) {
+    const text = document.getElementById('htxt').value;
+    if (!text) { this.showToast('Enter text', 'err'); return; }
+    let h; if (algo === 'md5') h = CryptoJS.MD5(text).toString(); else if (algo === 'sha1') h = CryptoJS.SHA1(text).toString(); else h = CryptoJS.SHA256(text).toString();
+    document.getElementById('hout').textContent = h;
   },
 
   testRegex() {
-    const pattern = document.getElementById('regexPattern').value;
-    const flags = document.getElementById('regexFlags').value;
-    const text = document.getElementById('regexText').value;
-    const resultDiv = document.getElementById('regexResult');
-    try {
-      const regex = new RegExp(pattern, flags);
-      const matches = text.match(regex);
-      if (matches) {
-        resultDiv.innerHTML = '<div style="color:var(--accent-success);margin-bottom:8px">Match found! (' + matches.length + ' matches)</div>' +
-          matches.map((m, i) => '<div style="padding:4px;background:var(--bg-primary);border-radius:4px;margin-bottom:4px;font-family:monospace">' + (i+1) + '. ' + m + '</div>').join('');
-      } else {
-        resultDiv.innerHTML = '<div style="color:var(--accent-warning)">No matches found</div>';
-      }
-    } catch (e) {
-      resultDiv.innerHTML = '<div style="color:var(--accent-danger)">Invalid regex: ' + e.message + '</div>';
+    const pat = document.getElementById('rpat').value, flags = document.getElementById('rflags').value, text = document.getElementById('rtxt').value, out = document.getElementById('rout');
+    try { const re = new RegExp(pat, flags); const m = text.match(re); if (m) out.innerHTML = '<div style="color:var(--success);margin-bottom:8px;">' + m.length + ' matches</div>' + m.map((x, i) => '<div style="padding:4px;background:var(--bg);border-radius:6px;margin-bottom:4px;font-family:monospace;">' + (i + 1) + '. ' + x + '</div>').join(''); else out.innerHTML = '<div style="color:var(--warn);">No matches</div>'; }
+    catch(e) { out.innerHTML = '<div style="color:var(--danger);">Invalid regex: ' + e.message + '</div>'; }
+  },
+
+  b64enc() { document.getElementById('b64out').value = btoa(unescape(encodeURIComponent(document.getElementById('b64in').value))); },
+  b64dec() { try { document.getElementById('b64out').value = decodeURIComponent(escape(atob(document.getElementById('b64in').value))); } catch(e) { this.showToast('Invalid Base64', 'err'); } },
+
+  decJWT() {
+    const tok = document.getElementById('jwttok').value.trim(), out = document.getElementById('jwtout');
+    try { const p = tok.split('.'); if (p.length !== 3) throw new Error('Invalid JWT'); const h = JSON.parse(atob(p[0].replace(/-/g, '+').replace(/_/g, '/'))); const pl = JSON.parse(atob(p[1].replace(/-/g, '+').replace(/_/g, '/'))); out.innerHTML = '<div style="margin-bottom:12px;"><strong style="color:var(--accent);">HEADER</strong><pre style="background:var(--bg);padding:8px;border-radius:8px;margin-top:4px;">' + JSON.stringify(h, null, 2) + '</pre></div><div><strong style="color:var(--accent);">PAYLOAD</strong><pre style="background:var(--bg);padding:8px;border-radius:8px;margin-top:4px;">' + JSON.stringify(pl, null, 2) + '</pre></div>'; }
+    catch(e) { out.innerHTML = '<div style="color:var(--danger);">Error: ' + e.message + '</div>'; }
+  },
+
+  doDiff() {
+    const a = document.getElementById('d1').value.split('\n'), b = document.getElementById('d2').value.split('\n'), out = document.getElementById('dout');
+    let html = ''; let i = 0, j = 0;
+    while (i < a.length || j < b.length) {
+      if (i >= a.length) { html += '<div class="diff-line diff-add">+ ' + b[j] + '</div>'; j++; }
+      else if (j >= b.length) { html += '<div class="diff-line diff-del">- ' + a[i] + '</div>'; i++; }
+      else if (a[i] === b[j]) { html += '<div class="diff-line diff-eq">  ' + a[i] + '</div>'; i++; j++; }
+      else { html += '<div class="diff-line diff-del">- ' + a[i] + '</div>'; html += '<div class="diff-line diff-add">+ ' + b[j] + '</div>'; i++; j++; }
     }
+    out.innerHTML = html || '<div style="color:var(--text3);text-align:center;padding:20px;">No differences</div>';
   },
 
-  showBase64Tool() {
-    this.showModal('Base64 Encoder/Decoder',
-      '<div class="input-group"><label class="input-label">Input</label><textarea class="input-field" id="b64Input" rows="4" placeholder="Enter text..."></textarea></div>' +
-      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.encodeBase64()">Encode</button>' +
-      '<button class="btn btn-primary" onclick="app.decodeBase64()">Decode</button></div>' +
-      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="b64Output" rows="4" readonly></textarea></div>' +
-      '<button class="btn" onclick="app.copyToClipboard(document.getElementById(\'b64Output\').value)">Copy</button>'
-    );
+  // ===== UI HELPERS =====
+  showModal(title, body) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = body;
+    document.getElementById('modalOverlay').classList.add('active');
   },
 
-  encodeBase64() {
-    const text = document.getElementById('b64Input').value;
-    document.getElementById('b64Output').value = btoa(unescape(encodeURIComponent(text)));
+  closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
   },
 
-  decodeBase64() {
-    try {
-      const text = document.getElementById('b64Input').value;
-      document.getElementById('b64Output').value = decodeURIComponent(escape(atob(text)));
-    } catch (e) { this.showToast('Invalid Base64', 'error'); }
+  showToast(msg, type) {
+    const box = document.getElementById('toastBox');
+    const t = document.createElement('div');
+    t.className = 'toast ' + (type === 'ok' ? 'ok' : 'err');
+    t.innerHTML = '<span style="font-size:18px;">' + (type === 'ok' ? '&#9989;' : '&#10060;') + '</span><span>' + msg + '</span>';
+    box.appendChild(t);
+    setTimeout(() => t.remove(), 3000);
   },
 
-  showJWTDecoder() {
-    this.showModal('JWT Decoder',
-      '<div class="input-group"><label class="input-label">JWT Token</label><textarea class="input-field" id="jwtInput" rows="3" placeholder="Paste JWT token..."></textarea></div>' +
-      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.decodeJWT()">Decode</button>' +
-      '<div id="jwtOutput" style="font-family:monospace;font-size:12px"></div>'
-    );
-  },
-
-  decodeJWT() {
-    const token = document.getElementById('jwtInput').value.trim();
-    const output = document.getElementById('jwtOutput');
-    try {
-      const parts = token.split('.');
-      if (parts.length !== 3) throw new Error('Invalid JWT format');
-      const header = JSON.parse(atob(parts[0].replace(/-/g, '+').replace(/_/g, '/')));
-      const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
-      output.innerHTML = '<div style="margin-bottom:12px"><strong style="color:var(--accent-primary)">HEADER:</strong><pre style="background:var(--bg-primary);padding:8px;border-radius:6px;margin-top:4px">' + JSON.stringify(header, null, 2) + '</pre></div>' +
-        '<div><strong style="color:var(--accent-primary)">PAYLOAD:</strong><pre style="background:var(--bg-primary);padding:8px;border-radius:6px;margin-top:4px">' + JSON.stringify(payload, null, 2) + '</pre></div>';
-    } catch (e) {
-      output.innerHTML = '<div style="color:var(--accent-danger)">Error: ' + e.message + '</div>';
-    }
-  },
-
-  showDiffTool() {
-    this.showModal('Diff Compare Tool',
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">' +
-      '<div class="input-group"><label class="input-label">Original</label><textarea class="input-field" id="diffOriginal" rows="6" placeholder="Original code..."></textarea></div>' +
-      '<div class="input-group"><label class="input-label">Modified</label><textarea class="input-field" id="diffModified" rows="6" placeholder="Modified code..."></textarea></div></div>' +
-      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.compareDiff()">Compare</button>' +
-      '<div id="diffResult" class="diff-container" style="max-height:300px;overflow-y:auto"></div>'
-    );
-  },
-
-  compareDiff() {
-    const original = document.getElementById('diffOriginal').value.split('\n');
-    const modified = document.getElementById('diffModified').value.split('\n');
-    const result = document.getElementById('diffResult');
-    let html = '';
-    let o = 0, m = 0;
-    while (o < original.length || m < modified.length) {
-      if (o >= original.length) {
-        html += '<div class="diff-line add"><span class="diff-line-num">+' + (m+1) + '</span>' + modified[m] + '</div>';
-        m++;
-      } else if (m >= modified.length) {
-        html += '<div class="diff-line del"><span class="diff-line-num">-' + (o+1) + '</span>' + original[o] + '</div>';
-        o++;
-      } else if (original[o] === modified[m]) {
-        html += '<div class="diff-line eq"><span class="diff-line-num">' + (o+1) + '</span>' + original[o] + '</div>';
-        o++; m++;
-      } else {
-        html += '<div class="diff-line del"><span class="diff-line-num">-' + (o+1) + '</span>' + original[o] + '</div>';
-        html += '<div class="diff-line add"><span class="diff-line-num">+' + (m+1) + '</span>' + modified[m] + '</div>';
-        o++; m++;
-      }
-    }
-    result.innerHTML = html || '<div style="color:var(--text-muted);text-align:center;padding:20px">No differences found</div>';
+  copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => this.showToast('Copied!', 'ok'));
   }
 };
 
