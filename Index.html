@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEBB CODE TESTER 360 PREMIUM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-html.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jshint/2.13.6/jshint.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/csslint/1.0.5/csslint.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmlhint/1.1.4/htmlhint.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsonlint@1.6.3/web/jsonlint.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root {
+  --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-tertiary: #1a1a2e;
+  --bg-card: #16162a; --bg-hover: #1e1e3a; --border-color: #2a2a4a;
+  --accent-primary: #00d4ff; --accent-secondary: #7c3aed;
+  --accent-success: #10b981; --accent-warning: #f59e0b;
+  --accent-danger: #ef4444; --accent-info: #3b82f6;
+  --text-primary: #e2e8f0; --text-secondary: #94a3b8; --text-muted: #64748b;
+  --gradient-1: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+  --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.15);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); overflow: hidden; height: 100vh; }
+.bg-animation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; }
+.bg-animation::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 20% 80%, rgba(0,212,255,0.03) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(124,58,237,0.03) 0%, transparent 50%), radial-gradient(circle at 50% 50%, rgba(16,185,129,0.02) 0%, transparent 50%); animation: bgFloat 20s ease-in-out infinite; }
+@keyframes bgFloat { 0%,100% { transform: translate(0,0) rotate(0deg); } 33% { transform: translate(30px,-30px) rotate(1deg); } 66% { transform: translate(-20px,20px) rotate(-1deg); } }
+.grid-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px); background-size: 50px 50px; z-index: 1; pointer-events: none; }
+.app-container { position: relative; z-index: 2; display: flex; height: 100vh; }
+.sidebar { width: 280px; background: var(--bg-secondary); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 2px; }
+.logo-section { padding: 24px 20px; border-bottom: 1px solid var(--border-color); text-align: center; }
+.logo { font-size: 22px; font-weight: 900; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.5px; }
+.logo-sub { font-size: 10px; color: var(--text-muted); margin-top: 4px; letter-spacing: 3px; text-transform: uppercase; }
+.nav-section { padding: 16px 12px; }
+.nav-title { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; padding-left: 12px; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; margin-bottom: 4px; font-size: 13px; font-weight: 500; color: var(--text-secondary); border: 1px solid transparent; }
+.nav-item:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-color); }
+.nav-item.active { background: linear-gradient(135deg, rgba(0,212,255,0.1) 0%, rgba(124,58,237,0.1) 100%); color: var(--accent-primary); border-color: rgba(0,212,255,0.2); box-shadow: 0 0 20px rgba(0,212,255,0.05); }
+.nav-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.nav-badge { margin-left: auto; font-size: 9px; padding: 2px 6px; border-radius: 4px; background: var(--accent-primary); color: var(--bg-primary); font-weight: 700; }
+.main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.top-bar { height: 60px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+.top-bar-left { display: flex; align-items: center; gap: 16px; }
+.page-title { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+.page-desc { font-size: 12px; color: var(--text-muted); }
+.top-bar-right { display: flex; align-items: center; gap: 10px; }
+.btn { padding: 8px 18px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px; }
+.btn:hover { background: var(--bg-hover); border-color: var(--accent-primary); transform: translateY(-1px); box-shadow: var(--shadow-glow); }
+.btn-primary { background: var(--gradient-1); border: none; color: white; }
+.btn-primary:hover { box-shadow: 0 0 30px rgba(0,212,255,0.3); }
+.btn-success { background: linear-gradient(135deg, #10b981, #059669); border: none; color: white; }
+.btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); border: none; color: white; }
+.content-area { flex: 1; display: flex; overflow: hidden; }
+.editor-panel { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.editor-tabs { display: flex; background: var(--bg-tertiary); border-bottom: 1px solid var(--border-color); overflow-x: auto; }
+.editor-tab { padding: 10px 20px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.3s ease; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.editor-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+.editor-tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); background: var(--bg-card); }
+.tab-close { font-size: 14px; opacity: 0.5; transition: opacity 0.2s; }
+.tab-close:hover { opacity: 1; color: var(--accent-danger); }
+.editor-container { flex: 1; position: relative; }
+#monaco-editor { width: 100%; height: 100%; }
+.right-panel { width: 380px; background: var(--bg-secondary); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; overflow: hidden; }
+.panel-tabs { display: flex; background: var(--bg-tertiary); border-bottom: 1px solid var(--border-color); }
+.panel-tab { flex: 1; padding: 12px; font-size: 11px; font-weight: 700; text-align: center; color: var(--text-muted); cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s ease; border-bottom: 2px solid transparent; }
+.panel-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+.panel-tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); background: var(--bg-card); }
+.panel-content { flex: 1; overflow-y: auto; padding: 16px; }
+.panel-content::-webkit-scrollbar { width: 6px; }
+.panel-content::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+.panel-content::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+.card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-bottom: 16px; transition: all 0.3s ease; }
+.card:hover { border-color: rgba(0,212,255,0.2); box-shadow: var(--shadow-card); }
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.card-title { font-size: 13px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+.card-value { font-size: 24px; font-weight: 800; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.issue-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px; border-radius: 8px; margin-bottom: 8px; background: rgba(239,68,68,0.05); border: 1px solid rgba(239,68,68,0.1); transition: all 0.3s ease; }
+.issue-item:hover { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.2); }
+.issue-item.warning { background: rgba(245,158,11,0.05); border-color: rgba(245,158,11,0.1); }
+.issue-item.warning:hover { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.2); }
+.issue-item.info { background: rgba(59,130,246,0.05); border-color: rgba(59,130,246,0.1); }
+.issue-icon { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+.issue-icon.error { background: rgba(239,68,68,0.2); color: var(--accent-danger); }
+.issue-icon.warning { background: rgba(245,158,11,0.2); color: var(--accent-warning); }
+.issue-icon.info { background: rgba(59,130,246,0.2); color: var(--accent-info); }
+.issue-content { flex: 1; }
+.issue-message { font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+.issue-line { font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+.issue-fix-btn { padding: 4px 10px; font-size: 10px; border-radius: 4px; border: 1px solid var(--accent-success); background: rgba(16,185,129,0.1); color: var(--accent-success); cursor: pointer; font-weight: 600; transition: all 0.2s; white-space: nowrap; }
+.issue-fix-btn:hover { background: var(--accent-success); color: white; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.stat-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px; text-align: center; transition: all 0.3s ease; }
+.stat-box:hover { transform: translateY(-2px); border-color: var(--accent-primary); }
+.stat-value { font-size: 20px; font-weight: 800; color: var(--accent-primary); font-family: 'JetBrains Mono', monospace; }
+.stat-label { font-size: 10px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+.score-ring { width: 120px; height: 120px; margin: 0 auto 16px; position: relative; }
+.score-ring svg { transform: rotate(-90deg); }
+.score-ring-bg { fill: none; stroke: var(--border-color); stroke-width: 8; }
+.score-ring-progress { fill: none; stroke: url(#scoreGradient); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+.score-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 28px; font-weight: 800; color: var(--accent-primary); font-family: 'JetBrains Mono', monospace; }
+.score-label { text-align: center; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tool-btn { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.3s ease; color: var(--text-secondary); }
+.tool-btn:hover { background: var(--bg-hover); border-color: var(--accent-primary); color: var(--text-primary); transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+.tool-btn .tool-icon { font-size: 24px; margin-bottom: 6px; display: block; }
+.tool-btn .tool-name { font-size: 11px; font-weight: 600; }
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.active { display: flex; }
+.modal { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 700px; max-height: 85vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-card); animation: modalIn 0.3s ease; }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+.modal-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.modal-close { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.modal-close:hover { background: var(--accent-danger); color: white; border-color: var(--accent-danger); }
+.modal-body { padding: 24px; overflow-y: auto; flex: 1; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 10px; }
+.input-group { margin-bottom: 16px; }
+.input-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+.input-field { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 13px; transition: all 0.3s ease; }
+.input-field:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(0,212,255,0.1); }
+textarea.input-field { min-height: 120px; resize: vertical; }
+select.input-field { cursor: pointer; }
+.preview-panel { flex: 1; display: none; flex-direction: column; }
+.preview-panel.active { display: flex; }
+.preview-toolbar { height: 40px; background: var(--bg-tertiary); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 16px; gap: 10px; }
+.preview-frame { flex: 1; border: none; background: white; }
+.console-panel { height: 200px; background: var(--bg-primary); border-top: 1px solid var(--border-color); display: none; flex-direction: column; }
+.console-panel.active { display: flex; }
+.console-header { height: 32px; background: var(--bg-tertiary); display: flex; align-items: center; padding: 0 16px; justify-content: space-between; }
+.console-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+.console-clear { font-size: 10px; color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
+.console-clear:hover { color: var(--accent-danger); }
+.console-output { flex: 1; overflow-y: auto; padding: 10px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; }
+.console-line { margin-bottom: 4px; padding: 4px 8px; border-radius: 4px; }
+.console-line.log { color: var(--text-secondary); }
+.console-line.error { color: var(--accent-danger); background: rgba(239,68,68,0.05); }
+.console-line.warn { color: var(--accent-warning); background: rgba(245,158,11,0.05); }
+.console-line.info { color: var(--accent-info); }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+.pulse { animation: pulse 2s ease-in-out infinite; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+.slide-in { animation: slideIn 0.3s ease; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+.status-bar { height: 28px; background: var(--bg-tertiary); border-top: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 16px; font-size: 11px; color: var(--text-muted); gap: 20px; }
+.status-item { display: flex; align-items: center; gap: 6px; }
+.status-indicator { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-success); animation: pulse 2s infinite; }
+.toast-container { position: fixed; bottom: 40px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; }
+.toast { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-card); animation: toastIn 0.3s ease; min-width: 280px; }
+@keyframes toastIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+.toast.success { border-color: var(--accent-success); }
+.toast.error { border-color: var(--accent-danger); }
+.toast-icon { font-size: 18px; }
+.toast-message { font-size: 13px; font-weight: 500; }
+.chart-container { position: relative; height: 200px; margin: 16px 0; }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+.empty-state-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+.empty-state-text { font-size: 14px; font-weight: 500; }
+.section-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-color), transparent); margin: 20px 0; }
+.quick-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.quick-action { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.quick-action:hover { background: var(--bg-hover); color: var(--accent-primary); border-color: var(--accent-primary); }
+@media (max-width: 1200px) { .right-panel { width: 320px; } }
+@media (max-width: 900px) { .sidebar { width: 60px; } .logo-section { padding: 16px 8px; } .logo { font-size: 14px; } .logo-sub, .nav-title, .nav-item span:not(.nav-icon) { display: none; } .nav-item { justify-content: center; padding: 12px; } .right-panel { display: none; } }
+</style>
+</head>
+<body>
+<div class="bg-animation"></div>
+<div class="grid-overlay"></div>
+<div class="app-container">
+<aside class="sidebar">
+<div class="logo-section">
+<div class="logo">WEBB CODE TESTER</div>
+<div class="logo-sub">360 PREMIUM EDITION</div>
+</div>
+<div class="nav-section">
+<div class="nav-title">Core Tools</div>
+<div class="nav-item active" data-tool="editor"><span class="nav-icon">&#128187;</span><span>Smart Editor</span><span class="nav-badge">AI</span></div>
+<div class="nav-item" data-tool="analyzer"><span class="nav-icon">&#128269;</span><span>Code Analyzer</span></div>
+<div class="nav-item" data-tool="fixer"><span class="nav-icon">&#128295;</span><span>Auto Fixer</span></div>
+<div class="nav-item" data-tool="formatter"><span class="nav-icon">&#10024;</span><span>Formatter</span></div>
+<div class="nav-item" data-tool="preview"><span class="nav-icon">&#128065;</span><span>Live Preview</span></div>
+</div>
+<div class="nav-section">
+<div class="nav-title">Converters</div>
+<div class="nav-item" data-tool="htmljsx"><span class="nav-icon">&#128260;</span><span>HTML &harr; JSX</span></div>
+<div class="nav-item" data-tool="cssjs"><span class="nav-icon">&#127912;</span><span>CSS &harr; JS</span></div>
+<div class="nav-item" data-tool="jsonyaml"><span class="nav-icon">&#128203;</span><span>JSON &harr; YAML</span></div>
+<div class="nav-item" data-tool="csvjson"><span class="nav-icon">&#128202;</span><span>CSV &harr; JSON</span></div>
+</div>
+<div class="nav-section">
+<div class="nav-title">Generators</div>
+<div class="nav-item" data-tool="password"><span class="nav-icon">&#128272;</span><span>Password Gen</span></div>
+<div class="nav-item" data-tool="qr"><span class="nav-icon">&#128241;</span><span>QR Code</span></div>
+<div class="nav-item" data-tool="lorem"><span class="nav-icon">&#128221;</span><span>Lorem Ipsum</span></div>
+<div class="nav-item" data-tool="hash"><span class="nav-icon">#&#65039;</span><span>Hash Gen</span></div>
+</div>
+<div class="nav-section">
+<div class="nav-title">Utilities</div>
+<div class="nav-item" data-tool="regex"><span class="nav-icon">&#128296;</span><span>Regex Tester</span></div>
+<div class="nav-item" data-tool="base64"><span class="nav-icon">&#128290;</span><span>Base64</span></div>
+<div class="nav-item" data-tool="jwt"><span class="nav-icon">&#128273;</span><span>JWT Decoder</span></div>
+<div class="nav-item" data-tool="diff"><span class="nav-icon">&#9878;</span><span>Diff Compare</span></div>
+</div>
+<div class="nav-section">
+<div class="nav-title">Security &amp; SEO</div>
+<div class="nav-item" data-tool="security"><span class="nav-icon">&#128737;</span><span>Security Scan</span></div>
+<div class="nav-item" data-tool="seo"><span class="nav-icon">&#128200;</span><span>SEO Analyzer</span></div>
+<div class="nav-item" data-tool="a11y"><span class="nav-icon">&#9855;</span><span>Accessibility</span></div>
+</div>
+</aside>
+
+<main class="main-content">
+<div class="top-bar">
+<div class="top-bar-left">
+<div>
+<div class="page-title" id="pageTitle">Smart Editor</div>
+<div class="page-desc" id="pageDesc">Advanced multi-language code editor with real-time analysis</div>
+</div>
+</div>
+<div class="top-bar-right">
+<button class="btn" onclick="app.newFile()">&#128196; New</button>
+<button class="btn" onclick="app.openFile()">&#128450; Open</button>
+<button class="btn btn-primary" onclick="app.saveFile()">&#128190; Save</button>
+<button class="btn btn-success" onclick="app.runCode()">&#9654; Run</button>
+<button class="btn" onclick="app.toggleConsole()">&#128223; Console</button>
+</div>
+</div>
+
+<div class="content-area">
+<div class="editor-panel" id="editorPanel">
+<div class="editor-tabs" id="editorTabs">
+<div class="editor-tab active" data-file="main"><span>main.js</span><span class="tab-close" onclick="app.closeTab(event, 'main')">&times;</span></div>
+</div>
+<div class="editor-container"><div id="monaco-editor"></div></div>
+</div>
+
+<div class="preview-panel" id="previewPanel">
+<div class="preview-toolbar">
+<span style="font-size:12px;font-weight:600;color:var(--text-muted)">Live Preview</span>
+<button class="btn" style="padding:4px 10px;font-size:11px" onclick="app.refreshPreview()">&#128260; Refresh</button>
+<button class="btn" style="padding:4px 10px;font-size:11px" onclick="app.openPreviewNewTab()">&#8599; Open</button>
+</div>
+<iframe class="preview-frame" id="previewFrame"></iframe>
+</div>
+
+<div class="right-panel" id="rightPanel">
+<div class="panel-tabs">
+<div class="panel-tab active" data-panel="analysis">Analysis</div>
+<div class="panel-tab" data-panel="issues">Issues</div>
+<div class="panel-tab" data-panel="tools">Tools</div>
+<div class="panel-tab" data-panel="stats">Stats</div>
+</div>
+<div class="panel-content" id="panelContent">
+<div id="analysisPanel" class="panel-section">
+<div class="score-ring">
+<svg width="120" height="120" viewBox="0 0 120 120">
+<defs><linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#00d4ff"/><stop offset="100%" style="stop-color:#7c3aed"/></linearGradient></defs>
+<circle class="score-ring-bg" cx="60" cy="60" r="52"/>
+<circle class="score-ring-progress" id="scoreProgress" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+</svg>
+<div class="score-text" id="scoreText">--</div>
+</div>
+<div class="score-label" id="scoreLabel">Code Quality Score</div>
+<div class="section-divider"></div>
+<div class="stats-grid">
+<div class="stat-box"><div class="stat-value" id="statLines">0</div><div class="stat-label">Lines</div></div>
+<div class="stat-box"><div class="stat-value" id="statChars">0</div><div class="stat-label">Characters</div></div>
+<div class="stat-box"><div class="stat-value" id="statFunctions">0</div><div class="stat-label">Functions</div></div>
+<div class="stat-box"><div class="stat-value" id="statComplexity">0</div><div class="stat-label">Complexity</div></div>
+</div>
+<div class="card"><div class="card-header"><div class="card-title">&#128202; Complexity Analysis</div></div><div class="chart-container"><canvas id="complexityChart"></canvas></div></div>
+<div class="card"><div class="card-header"><div class="card-title">&#127919; Recommendations</div></div><div id="recommendations"></div></div>
+</div>
+
+<div id="issuesPanel" class="panel-section" style="display:none">
+<div class="quick-actions">
+<button class="quick-action" onclick="app.fixAllIssues()">&#128295; Fix All</button>
+<button class="quick-action" onclick="app.clearIssues()">&#128465; Clear</button>
+</div>
+<div id="issuesList">
+<div class="empty-state"><div class="empty-state-icon">&#9989;</div><div class="empty-state-text">No issues found! Your code looks clean.</div></div>
+</div>
+</div>
+
+<div id="toolsPanel" class="panel-section" style="display:none">
+<div class="tools-grid">
+<div class="tool-btn" onclick="app.minifyCode()"><span class="tool-icon">&#128230;</span><span class="tool-name">Minify</span></div>
+<div class="tool-btn" onclick="app.beautifyCode()"><span class="tool-icon">&#10024;</span><span class="tool-name">Beautify</span></div>
+<div class="tool-btn" onclick="app.addComments()"><span class="tool-icon">&#128172;</span><span class="tool-name">Add Docs</span></div>
+<div class="tool-btn" onclick="app.removeComments()"><span class="tool-icon">&#129529;</span><span class="tool-name">Remove Comments</span></div>
+<div class="tool-btn" onclick="app.sortLines()"><span class="tool-icon">&#128203;</span><span class="tool-name">Sort Lines</span></div>
+<div class="tool-btn" onclick="app.removeDuplicates()"><span class="tool-icon">&#127919;</span><span class="tool-name">Remove Dups</span></div>
+<div class="tool-btn" onclick="app.toUpperCase()"><span class="tool-icon">&#128288;</span><span class="tool-name">UPPERCASE</span></div>
+<div class="tool-btn" onclick="app.toLowerCase()"><span class="tool-icon">&#128289;</span><span class="tool-name">lowercase</span></div>
+<div class="tool-btn" onclick="app.reverseText()"><span class="tool-icon">&#128260;</span><span class="tool-name">Reverse</span></div>
+<div class="tool-btn" onclick="app.escapeString()"><span class="tool-icon">&#128274;</span><span class="tool-name">Escape</span></div>
+<div class="tool-btn" onclick="app.unescapeString()"><span class="tool-icon">&#128275;</span><span class="tool-name">Unescape</span></div>
+<div class="tool-btn" onclick="app.extractUrls()"><span class="tool-icon">&#128279;</span><span class="tool-name">Extract URLs</span></div>
+</div>
+</div>
+
+<div id="statsPanel" class="panel-section" style="display:none">
+<div class="card"><div class="card-header"><div class="card-title">&#128200; Code Metrics</div></div><div id="detailedStats"></div></div>
+<div class="card"><div class="card-header"><div class="card-title">&#127912; Color Palette</div></div><div id="colorPalette"></div></div>
+<div class="card"><div class="card-header"><div class="card-title">&#128279; Dependencies</div></div><div id="dependenciesList"></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="console-panel" id="consolePanel">
+<div class="console-header"><span class="console-title">&#128187; Console Output</span><span class="console-clear" onclick="app.clearConsole()">Clear</span></div>
+<div class="console-output" id="consoleOutput"></div>
+</div>
+
+<div class="status-bar">
+<div class="status-item"><div class="status-indicator"></div><span>Ready</span></div>
+<div class="status-item" id="statusLang">JavaScript</div>
+<div class="status-item" id="statusEncoding">UTF-8</div>
+<div class="status-item" id="statusCursor">Ln 1, Col 1</div>
+<div class="status-item" style="margin-left:auto"><span>WEBB CODE TESTER 360 v2.0</span></div>
+</div>
+</main>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+<div class="modal" id="modal">
+<div class="modal-header"><div class="modal-title" id="modalTitle">Tool</div><button class="modal-close" onclick="app.closeModal()">&times;</button></div>
+<div class="modal-body" id="modalBody"></div>
+<div class="modal-footer" id="modalFooter"></div>
+</div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<input type="file" id="fileInput" style="display:none" accept=".js,.html,.css,.json,.xml,.yaml,.yml,.md,.txt,.py,.java,.cpp,.c,.php,.rb,.go,.rs,.ts,.jsx,.tsx,.vue,.sql">
+
+<script>
+
+const app = {
+  editor: null,
+  currentFile: 'main',
+  files: { main: { name: 'main.js', language: 'javascript', content: '' } },
+  issues: [],
+  complexityChart: null,
+  consoleLogs: [],
+  totalComplexity: 0,
+  functionComplexities: [],
+
+  features: [
+    'Smart Monaco Editor','Real-time Code Analysis','Auto Issue Detection',
+    'One-Click Auto Fix','Code Beautifier','Code Minifier','Live HTML Preview',
+    'Console Emulator','Multi-Language Support','Syntax Highlighting',
+    'Code Complexity Analysis','Security Vulnerability Scanner','SEO Analyzer',
+    'Accessibility Checker','HTML to JSX Converter','CSS to JS Converter',
+    'JSON to YAML Converter','CSV to JSON Converter','Password Generator',
+    'QR Code Generator','Lorem Ipsum Generator','Hash Generator MD5/SHA',
+    'Regex Tester','Base64 Encode/Decode','JWT Decoder','Diff Compare Tool',
+    'Color Palette Extractor','Dependency Analyzer','Code Statistics',
+    'Auto-Documentation','Comment Remover','Duplicate Line Remover',
+    'Line Sorter','Case Converter','Text Reverser','String Escaper',
+    'URL Extractor','File Manager New/Open/Save','Auto-Save LocalStorage',
+    'Undo/Redo History','Split View Editor','Find & Replace',
+    'Code Snippets Library','Export Multiple Formats','Share via URL',
+    'Performance Analyzer','Best Practices Checker','ES6+ Feature Detector',
+    'TypeScript Support','SASS/SCSS Support','Markdown Preview',
+    'SQL Formatter','XML Validator','Unit Test Generator'
+  ],
+
+  init() {
+    this.initMonaco();
+    this.initEventListeners();
+    this.initLocalStorage();
+    this.startAutoAnalysis();
+    this.showToast('WEBB CODE TESTER 360 Premium Loaded! 50+ Features Active', 'success');
+  },
+
+  initMonaco() {
+    require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs' }});
+    require(['vs/editor/editor.main'], () => {
+      this.editor = monaco.editor.create(document.getElementById('monaco-editor'), {
+        value: this.getDefaultCode(),
+        language: 'javascript',
+        theme: 'vs-dark',
+        fontSize: 14,
+        fontFamily: 'JetBrains Mono, monospace',
+        minimap: { enabled: true, scale: 0.8 },
+        automaticLayout: true,
+        scrollBeyondLastLine: false,
+        roundedSelection: false,
+        padding: { top: 16 },
+        lineNumbers: 'on',
+        glyphMargin: true,
+        folding: true,
+        lineDecorationsWidth: 10,
+        renderLineHighlight: 'all',
+        matchBrackets: 'always',
+        autoIndent: 'full',
+        formatOnPaste: true,
+        formatOnType: true,
+        tabSize: 2,
+        insertSpaces: true,
+        wordWrap: 'on',
+        smoothScrolling: true,
+        cursorBlinking: 'smooth',
+        cursorSmoothCaretAnimation: 'on',
+        bracketPairColorization: { enabled: true },
+        guides: { bracketPairs: true, indentation: true }
+      });
+      this.editor.onDidChangeModelContent(() => {
+        this.files[this.currentFile].content = this.editor.getValue();
+        this.updateStatusBar();
+        this.debouncedAnalyze();
+      });
+      this.editor.onDidChangeCursorPosition((e) => {
+        document.getElementById('statusCursor').textContent = 'Ln ' + e.position.lineNumber + ', Col ' + e.position.column;
+      });
+      this.updateStatusBar();
+      this.analyzeCode();
+    });
+  },
+
+  getDefaultCode() {
+    return `// Welcome to WEBB CODE TESTER 360 PREMIUM
+// 50+ Advanced Features | Zero API Keys | Fully Client-Side
+// Top 10 Open Source Libraries: Monaco, JSHint, CSSLint, HTMLHint,
+// js-beautify, Chart.js, marked, DOMPurify, CryptoJS, QRCode
+
+class AdvancedCalculator {
+  constructor() {
+    this.history = [];
+    this.version = '2.0.0';
+  }
+
+  add(a, b) {
+    if (typeof a !== 'number' || typeof b !== 'number') {
+      throw new Error('Invalid input: numbers required');
+    }
+    const result = a + b;
+    this.history.push({ op: 'add', a, b, result });
+    return result;
+  }
+
+  divide(a, b) {
+    if (b === 0) {
+      console.error('Division by zero attempted');
+      return null;
+    }
+    return a / b;
+  }
+
+  async fetchData(url) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Network error');
+      return await response.json();
+    } catch (error) {
+      console.error('Fetch failed:', error);
+      return null;
+    }
+  }
+
+  fibonacci(n, memo = {}) {
+    if (n <= 1) return n;
+    if (memo[n]) return memo[n];
+    memo[n] = this.fibonacci(n - 1, memo) + this.fibonacci(n - 2, memo);
+    return memo[n];
+  }
+
+  deepClone(obj) {
+    if (obj === null || typeof obj !== 'object') return obj;
+    if (obj instanceof Date) return new Date(obj.getTime());
+    if (Array.isArray(obj)) return obj.map(item => this.deepClone(item));
+    const cloned = {};
+    for (const key in obj) {
+      if (obj.hasOwnProperty(key)) cloned[key] = this.deepClone(obj[key]);
+    }
+    return cloned;
+  }
+}
+
+const calc = new AdvancedCalculator();
+console.log('WEBB CODE TESTER 360 Ready!');
+console.log('2 + 3 =', calc.add(2, 3));
+`;
+  },
+
+  initEventListeners() {
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const tool = item.dataset.tool;
+        this.switchTool(tool);
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+      });
+    });
+    document.querySelectorAll('.panel-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const panel = tab.dataset.panel;
+        this.switchPanel(panel);
+        document.querySelectorAll('.panel-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      this.handleFileLoad(e.target.files[0]);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        switch(e.key) {
+          case 's': e.preventDefault(); this.saveFile(); break;
+          case 'o': e.preventDefault(); this.openFile(); break;
+          case 'n': e.preventDefault(); this.newFile(); break;
+          case 'Enter': e.preventDefault(); this.runCode(); break;
+          case 'b': e.preventDefault(); this.beautifyCode(); break;
+          case 'm': e.preventDefault(); this.minifyCode(); break;
+          case '`': e.preventDefault(); this.toggleConsole(); break;
+        }
+      }
+    });
+  },
+
+  initLocalStorage() {
+    const saved = localStorage.getItem('webb360_files');
+    if (saved) {
+      try { this.files = JSON.parse(saved); this.showToast('Auto-loaded previous session', 'success'); } catch(e){}
+    }
+    setInterval(() => { localStorage.setItem('webb360_files', JSON.stringify(this.files)); }, 5000);
+  },
+
+  debounce(func, wait) {
+    let timeout;
+    return function(...args) {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => func.apply(this, args), wait);
+    };
+  },
+
+  startAutoAnalysis() {
+    this.debouncedAnalyze = this.debounce(() => this.analyzeCode(), 800);
+  },
+
+  newFile() {
+    const id = 'file_' + Date.now();
+    this.files[id] = { name: 'untitled.js', language: 'javascript', content: '' };
+    this.addTab(id, 'untitled.js');
+    this.switchToFile(id);
+    this.showToast('New file created', 'success');
+  },
+
+  openFile() {
+    document.getElementById('fileInput').click();
+  },
+
+  handleFileLoad(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const id = 'file_' + Date.now();
+      const ext = file.name.split('.').pop().toLowerCase();
+      const langMap = {
+        js: 'javascript', jsx: 'javascript', ts: 'typescript', tsx: 'typescript',
+        html: 'html', htm: 'html', css: 'css', scss: 'scss', sass: 'scss',
+        json: 'json', xml: 'xml', yaml: 'yaml', yml: 'yaml',
+        md: 'markdown', py: 'python', java: 'java', cpp: 'cpp', c: 'c',
+        php: 'php', rb: 'ruby', go: 'go', rs: 'rust', sql: 'sql',
+        vue: 'html', txt: 'plaintext'
+      };
+      this.files[id] = { name: file.name, language: langMap[ext] || 'plaintext', content: e.target.result };
+      this.addTab(id, file.name);
+      this.switchToFile(id);
+      this.showToast('Opened: ' + file.name, 'success');
+    };
+    reader.readAsText(file);
+  },
+
+  saveFile() {
+    const content = this.editor.getValue();
+    const filename = this.files[this.currentFile].name;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+    this.showToast('Saved: ' + filename, 'success');
+  },
+
+  addTab(id, name) {
+    const tabs = document.getElementById('editorTabs');
+    const tab = document.createElement('div');
+    tab.className = 'editor-tab';
+    tab.dataset.file = id;
+    tab.innerHTML = '<span>' + name + '</span><span class="tab-close" onclick="app.closeTab(event, \'' + id + '\')">&times;</span>';
+    tab.addEventListener('click', (e) => { if (!e.target.classList.contains('tab-close')) this.switchToFile(id); });
+    tabs.appendChild(tab);
+  },
+
+  switchToFile(id) {
+    this.currentFile = id;
+    const file = this.files[id];
+    document.querySelectorAll('.editor-tab').forEach(t => t.classList.remove('active'));
+    document.querySelector('.editor-tab[data-file="' + id + '"]').classList.add('active');
+    if (this.editor) {
+      monaco.editor.setModelLanguage(this.editor.getModel(), file.language);
+      this.editor.setValue(file.content);
+    }
+    this.updateStatusBar();
+    this.analyzeCode();
+  },
+
+  closeTab(e, id) {
+    e.stopPropagation();
+    if (Object.keys(this.files).length <= 1) { this.showToast('Cannot close the last tab', 'error'); return; }
+    delete this.files[id];
+    document.querySelector('.editor-tab[data-file="' + id + '"]').remove();
+    const remaining = Object.keys(this.files)[0];
+    this.switchToFile(remaining);
+  },
+
+  updateStatusBar() {
+    const file = this.files[this.currentFile];
+    document.getElementById('statusLang').textContent = file.language.charAt(0).toUpperCase() + file.language.slice(1);
+  },
+
+  showToast(message, type) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast ' + type;
+    toast.innerHTML = '<span class="toast-icon">' + (type === 'success' ? '&#9989;' : '&#10060;') + '</span><span class="toast-message">' + message + '</span>';
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+  },
+
+  showModal(title, body, footer) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = body;
+    document.getElementById('modalFooter').innerHTML = footer || '';
+    document.getElementById('modalOverlay').classList.add('active');
+  },
+
+  closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+  },
+
+  copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => this.showToast('Copied to clipboard!', 'success'));
+  },
+
+  switchPanel(panel) {
+    document.querySelectorAll('.panel-section').forEach(p => p.style.display = 'none');
+    document.getElementById(panel + 'Panel').style.display = 'block';
+  },
+
+  analyzeCode() {
+    const code = this.editor ? this.editor.getValue() : '';
+    const lang = this.files[this.currentFile].language;
+    this.issues = [];
+    if (lang === 'javascript' || lang === 'typescript') this.analyzeJavaScript(code);
+    else if (lang === 'html') this.analyzeHTML(code);
+    else if (lang === 'css' || lang === 'scss') this.analyzeCSS(code);
+    else if (lang === 'json') this.analyzeJSON(code);
+    this.updateStats(code);
+    this.updateIssuesPanel();
+    this.calculateScore();
+    this.updateRecommendations(code);
+    this.extractColors(code);
+    this.findDependencies(code);
+  },
+
+  analyzeJavaScript(code) {
+    if (typeof JSHINT !== 'undefined') {
+      JSHINT(code, { esversion: 11, unused: true, undef: true, curly: true });
+      const errors = JSHINT.errors || [];
+      errors.forEach(err => {
+        if (err) {
+          this.issues.push({ type: 'error', message: err.reason, line: err.line, character: err.character, fixable: false });
+        }
+      });
+    }
+    const securityPatterns = [
+      { pattern: /eval\s*\(/, msg: 'Dangerous eval() detected - security risk', severity: 'error' },
+      { pattern: /document\.write\s*\(/, msg: 'document.write() can cause XSS vulnerabilities', severity: 'warning' },
+      { pattern: /innerHTML\s*=/, msg: 'innerHTML assignment without sanitization', severity: 'warning' },
+      { pattern: /localStorage\.setItem\s*\(/, msg: 'LocalStorage usage - check for sensitive data', severity: 'info' },
+      { pattern: /password|secret|token|api_key|apikey/i, msg: 'Potential hardcoded secret detected', severity: 'warning' },
+      { pattern: /http:\/\//, msg: 'Insecure HTTP URL found', severity: 'warning' },
+      { pattern: /setTimeout\s*\(\s*["']/, msg: 'setTimeout with string - use function instead', severity: 'error' },
+      { pattern: /debugger;/, msg: 'Debugger statement found - remove before production', severity: 'warning' },
+      { pattern: /console\.(log|warn|error|info)\s*\(/, msg: 'Console statement found - remove for production', severity: 'info' }
+    ];
+    securityPatterns.forEach(({ pattern, msg, severity }) => {
+      const lines = code.split('\n');
+      lines.forEach((line, idx) => {
+        if (pattern.test(line)) {
+          this.issues.push({ type: severity, message: msg, line: idx + 1, character: line.search(pattern) + 1, fixable: severity === 'info' });
+        }
+      });
+    });
+    const bestPractices = [
+      { pattern: /var\s+/, msg: 'Use let or const instead of var', severity: 'warning' },
+      { pattern: /==\s*(?!==)/, msg: 'Use strict equality (===) instead of ==', severity: 'warning' },
+      { pattern: /!=\s*(?!!=)/, msg: 'Use strict inequality (!==) instead of !=', severity: 'warning' }
+    ];
+    bestPractices.forEach(({ pattern, msg, severity }) => {
+      const lines = code.split('\n');
+      lines.forEach((line, idx) => {
+        if (pattern.test(line) && !line.trim().startsWith('//')) {
+          this.issues.push({ type: severity, message: msg, line: idx + 1, character: 1, fixable: true });
+        }
+      });
+    });
+    this.analyzeComplexity(code);
+  },
+
+  analyzeHTML(code) {
+    if (typeof HTMLHint !== 'undefined') {
+      const messages = HTMLHint.verify(code);
+      messages.forEach(msg => {
+        this.issues.push({ type: msg.type === 'error' ? 'error' : 'warning', message: msg.message, line: msg.line, character: msg.col, fixable: false });
+      });
+    }
+    if (!/<title>/i.test(code)) this.issues.push({ type: 'warning', message: 'Missing <title> tag - bad for SEO', line: 1, fixable: true });
+    if (!/<meta\s+name=["']description["']/i.test(code)) this.issues.push({ type: 'warning', message: 'Missing meta description - bad for SEO', line: 1, fixable: true });
+    if (!/<meta\s+name=["']viewport["']/i.test(code)) this.issues.push({ type: 'error', message: 'Missing viewport meta tag - not mobile friendly', line: 1, fixable: true });
+    if (!/<h1>/i.test(code)) this.issues.push({ type: 'warning', message: 'Missing H1 heading - bad for SEO', line: 1, fixable: false });
+    const images = code.match(/<img[^>]*>/gi) || [];
+    images.forEach((img) => {
+      if (!/alt=/i.test(img)) this.issues.push({ type: 'error', message: 'Image missing alt text - accessibility issue', line: this.findLine(code, img), fixable: true });
+    });
+  },
+
+  analyzeCSS(code) {
+    if (typeof CSSLint !== 'undefined') {
+      const result = CSSLint.verify(code);
+      result.messages.forEach(msg => {
+        this.issues.push({ type: msg.type === 'error' ? 'error' : 'warning', message: msg.message, line: msg.line, character: msg.col, fixable: false });
+      });
+    }
+    if (/\*\s*\{/.test(code)) this.issues.push({ type: 'warning', message: 'Universal selector (*) impacts performance', line: 1, fixable: false });
+    if (/!important/gi.test(code)) {
+      const count = (code.match(/!important/gi) || []).length;
+      if (count > 5) this.issues.push({ type: 'warning', message: 'Excessive !important usage (' + count + ') - specificity issues', line: 1, fixable: false });
+    }
+  },
+
+  analyzeJSON(code) {
+    try { JSON.parse(code); }
+    catch (e) { this.issues.push({ type: 'error', message: 'JSON Error: ' + e.message, line: 1, fixable: false }); }
+  },
+
+  analyzeComplexity(code) {
+    const lines = code.split('\n');
+    let complexity = 1;
+    let currentFunction = null;
+    const functionComplexities = [];
+    lines.forEach((line, idx) => {
+      const trimmed = line.trim();
+      if (/function\s+\w+|\w+\s*\(\s*.*\)\s*=>|\w+\s*:\s*function/.test(trimmed)) {
+        currentFunction = { name: this.extractFunctionName(trimmed), line: idx + 1, complexity: 1 };
+      }
+      if (/\b(if|else if|while|for|switch case|catch|\?\s*)\b/.test(trimmed)) {
+        complexity++;
+        if (currentFunction) currentFunction.complexity++;
+      }
+      if (/^\s*\}/.test(trimmed) && currentFunction) {
+        functionComplexities.push(Object.assign({}, currentFunction));
+        currentFunction = null;
+      }
+    });
+    if (complexity > 10) this.issues.push({ type: 'warning', message: 'High cyclomatic complexity (' + complexity + ') - consider refactoring', line: 1, fixable: false });
+    this.functionComplexities = functionComplexities;
+    this.totalComplexity = complexity;
+  },
+
+  extractFunctionName(line) {
+    const match = line.match(/function\s+(\w+)|const\s+(\w+)\s*=|let\s+(\w+)\s*=/);
+    return match ? (match[1] || match[2] || match[3] || 'anonymous') : 'anonymous';
+  },
+
+  findLine(code, search) {
+    const lines = code.split('\n');
+    for (let i = 0; i < lines.length; i++) if (lines[i].includes(search)) return i + 1;
+    return 1;
+  },
+
+  updateStats(code) {
+    const lines = code.split('\n');
+    const nonEmptyLines = lines.filter(l => l.trim()).length;
+    const chars = code.length;
+    const functions = (code.match(/function\s+\w+|\w+\s*\(\s*.*\)\s*=>/g) || []).length;
+    document.getElementById('statLines').textContent = nonEmptyLines;
+    document.getElementById('statChars').textContent = chars;
+    document.getElementById('statFunctions').textContent = functions;
+    document.getElementById('statComplexity').textContent = this.totalComplexity || 0;
+    const words = code.trim().split(/\s+/).length;
+    const comments = (code.match(/\/\/.*|\/\*[\s\S]*?\*\//g) || []).length;
+    const strings = (code.match(/["'][^"']*["']/g) || []).length;
+    const numbers = (code.match(/\b\d+\b/g) || []).length;
+    document.getElementById('detailedStats').innerHTML =
+      '<div class="stats-grid">' +
+      '<div class="stat-box"><div class="stat-value">' + words + '</div><div class="stat-label">Words</div></div>' +
+      '<div class="stat-box"><div class="stat-value">' + comments + '</div><div class="stat-label">Comments</div></div>' +
+      '<div class="stat-box"><div class="stat-value">' + strings + '</div><div class="stat-label">Strings</div></div>' +
+      '<div class="stat-box"><div class="stat-value">' + numbers + '</div><div class="stat-label">Numbers</div></div>' +
+      '</div>' +
+      '<div style="margin-top:10px;font-size:11px;color:var(--text-muted)">' +
+      '<div>Identifiers: ' + (code.match(/\b[a-zA-Z_]\w*\b/g) || []).length + '</div>' +
+      '<div>Classes: ' + (code.match(/class\s+\w+/g) || []).length + '</div>' +
+      '<div>Loops: ' + (code.match(/\b(for|while|do)\b/g) || []).length + '</div>' +
+      '<div>Conditionals: ' + (code.match(/\b(if|else|switch)\b/g) || []).length + '</div>' +
+      '</div>';
+    this.updateComplexityChart();
+  },
+
+  updateComplexityChart() {
+    const ctx = document.getElementById('complexityChart');
+    if (!ctx) return;
+    const data = this.functionComplexities || [];
+    if (data.length === 0) data.push({ name: 'Global', complexity: this.totalComplexity || 1 });
+    if (this.complexityChart) this.complexityChart.destroy();
+    this.complexityChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: data.map(d => d.name.substring(0, 10)),
+        datasets: [{
+          label: 'Complexity',
+          data: data.map(d => d.complexity),
+          backgroundColor: data.map(d => d.complexity > 10 ? 'rgba(239,68,68,0.7)' : 'rgba(0,212,255,0.7)'),
+          borderColor: data.map(d => d.complexity > 10 ? 'rgba(239,68,68,1)' : 'rgba(0,212,255,1)'),
+          borderWidth: 1,
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b', font: { size: 10 } } },
+          x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 9 } } }
+        }
+      }
+    });
+  },
+
+  calculateScore() {
+    let score = 100;
+    const errors = this.issues.filter(i => i.type === 'error').length;
+    const warnings = this.issues.filter(i => i.type === 'warning').length;
+    const infos = this.issues.filter(i => i.type === 'info').length;
+    score -= errors * 10;
+    score -= warnings * 3;
+    score -= infos * 1;
+    if (this.totalComplexity > 15) score -= 10;
+    if (this.totalComplexity > 25) score -= 15;
+    score = Math.max(0, Math.min(100, score));
+    const circumference = 2 * Math.PI * 52;
+    const offset = circumference - (score / 100) * circumference;
+    document.getElementById('scoreProgress').style.strokeDashoffset = offset;
+    document.getElementById('scoreText').textContent = score;
+    let label = 'Poor Code - Major Issues Found';
+    if (score >= 90) label = 'Excellent Code!';
+    else if (score >= 70) label = 'Good Code';
+    else if (score >= 50) label = 'Fair Code - Needs Improvement';
+    document.getElementById('scoreLabel').textContent = label;
+  },
+
+  updateIssuesPanel() {
+    const container = document.getElementById('issuesList');
+    if (this.issues.length === 0) {
+      container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">&#9989;</div><div class="empty-state-text">No issues found! Your code looks clean.</div></div>';
+      return;
+    }
+    container.innerHTML = this.issues.map((issue, idx) =>
+      '<div class="issue-item ' + issue.type + ' slide-in" style="animation-delay:' + (idx * 0.05) + 's">' +
+      '<div class="issue-icon ' + issue.type + '">' + (issue.type === 'error' ? '&#10005;' : issue.type === 'warning' ? '!' : 'i') + '</div>' +
+      '<div class="issue-content"><div class="issue-message">' + issue.message + '</div><div class="issue-line">Line ' + issue.line + (issue.character ? ', Col ' + issue.character : '') + '</div></div>' +
+      (issue.fixable ? '<button class="issue-fix-btn" onclick="app.fixIssue(' + idx + ')">Fix</button>' : '') +
+      '</div>'
+    ).join('');
+  },
+
+  updateRecommendations(code) {
+    const recs = [];
+    const lines = code.split('\n');
+    if (lines.length > 200) recs.push('Consider breaking this file into smaller modules');
+    if (!code.includes('use strict') && this.files[this.currentFile].language === 'javascript') recs.push('Add "use strict" for safer code');
+    if ((code.match(/console\./g) || []).length > 5) recs.push('Remove console statements before production');
+    if (!code.includes('JSDoc') && lines.length > 50) recs.push('Consider adding JSDoc comments for better documentation');
+    if ((code.match(/var\s/g) || []).length > 0) recs.push('Replace var with let/const for block scoping');
+    if (this.totalComplexity > 10) recs.push('High complexity detected - refactor into smaller functions');
+    if (!code.includes('try') && code.includes('await')) recs.push('Add try/catch blocks around async operations');
+    if (!code.includes('module.exports') && !code.includes('export') && lines.length > 30) recs.push('Consider modularizing with exports/imports');
+    document.getElementById('recommendations').innerHTML = recs.length ?
+      recs.map(r => '<div style="padding:8px 0;font-size:12px;color:var(--text-secondary);border-bottom:1px solid var(--border-color)">' + r + '</div>').join('') :
+      '<div style="color:var(--text-muted);font-size:12px">No recommendations - code looks great!</div>';
+  },
+
+  extractColors(code) {
+    const colors = new Set();
+    const hexColors = code.match(/#[0-9a-fA-F]{3,8}/g) || [];
+    const rgbColors = code.match(/rgb[a]?\s*\([^)]+\)/g) || [];
+    const hslColors = code.match(/hsl[a]?\s*\([^)]+\)/g) || [];
+    const namedColors = code.match(/(red|blue|green|yellow|purple|orange|pink|cyan|magenta|lime|indigo|teal|gray|black|white)/gi) || [];
+    [...hexColors, ...rgbColors, ...hslColors, ...namedColors].forEach(c => colors.add(c));
+    const palette = document.getElementById('colorPalette');
+    if (colors.size === 0) { palette.innerHTML = '<div style="color:var(--text-muted);font-size:11px">No colors found</div>'; return; }
+    palette.innerHTML = Array.from(colors).slice(0, 20).map(c =>
+      '<div style="display:inline-flex;align-items:center;gap:6px;margin:4px;padding:4px 8px;background:var(--bg-primary);border-radius:6px;border:1px solid var(--border-color)">' +
+      '<div style="width:16px;height:16px;border-radius:4px;background:' + c + ';border:1px solid rgba(255,255,255,0.2)"></div>' +
+      '<span style="font-size:10px;font-family:monospace">' + c + '</span></div>'
+    ).join('');
+  },
+
+  findDependencies(code) {
+    const deps = [];
+    const imports = code.match(/import\s+.*?\s+from\s+["']([^"']+)["']/g) || [];
+    const requires = code.match(/require\s*\(\s*["']([^"']+)["']\s*\)/g) || [];
+    [...imports, ...requires].forEach(d => { const match = d.match(/["']([^"']+)["']/); if (match) deps.push(match[1]); });
+    const list = document.getElementById('dependenciesList');
+    if (deps.length === 0) { list.innerHTML = '<div style="color:var(--text-muted);font-size:11px">No dependencies found</div>'; return; }
+    list.innerHTML = deps.map(d => '<div style="padding:6px 0;font-size:12px;color:var(--text-secondary);border-bottom:1px solid var(--border-color);display:flex;align-items:center;gap:8px"><span>&#128230;</span> ' + d + '</div>').join('');
+  },
+
+  fixIssue(idx) {
+    const issue = this.issues[idx];
+    if (!issue || !issue.fixable) return;
+    const code = this.editor.getValue();
+    const lines = code.split('\n');
+    if (issue.message.includes('var')) lines[issue.line - 1] = lines[issue.line - 1].replace(/var/, 'const');
+    else if (issue.message.includes('==')) lines[issue.line - 1] = lines[issue.line - 1].replace(/==(?!=)/g, '===');
+    else if (issue.message.includes('!=')) lines[issue.line - 1] = lines[issue.line - 1].replace(/!=(?!=)/g, '!==');
+    else if (issue.message.includes('console')) lines[issue.line - 1] = '';
+    else if (issue.message.includes('debugger')) lines[issue.line - 1] = '';
+    this.editor.setValue(lines.join('\n'));
+    this.issues.splice(idx, 1);
+    this.updateIssuesPanel();
+    this.calculateScore();
+    this.showToast('Issue fixed!', 'success');
+  },
+
+  fixAllIssues() {
+    let fixed = 0;
+    for (let i = this.issues.length - 1; i >= 0; i--) {
+      if (this.issues[i].fixable) { this.fixIssue(i); fixed++; }
+    }
+    this.showToast('Fixed ' + fixed + ' issues', 'success');
+  },
+
+  clearIssues() {
+    this.issues = [];
+    this.updateIssuesPanel();
+    this.calculateScore();
+  },
+
+  beautifyCode() {
+    const code = this.editor.getValue();
+    const lang = this.files[this.currentFile].language;
+    let formatted = code;
+    try {
+      if (lang === 'javascript' || lang === 'typescript') formatted = js_beautify(code, { indent_size: 2, space_in_empty_paren: true });
+      else if (lang === 'html') formatted = html_beautify(code, { indent_size: 2 });
+      else if (lang === 'css' || lang === 'scss') formatted = css_beautify(code, { indent_size: 2 });
+      else if (lang === 'json') formatted = JSON.stringify(JSON.parse(code), null, 2);
+      this.editor.setValue(formatted);
+      this.showToast('Code beautified!', 'success');
+    } catch (e) { this.showToast('Format error: ' + e.message, 'error'); }
+  },
+
+  minifyCode() {
+    const code = this.editor.getValue();
+    const lang = this.files[this.currentFile].language;
+    if (lang === 'json') {
+      try { this.editor.setValue(JSON.stringify(JSON.parse(code))); this.showToast('JSON minified!', 'success'); }
+      catch (e) { this.showToast('Invalid JSON', 'error'); }
+      return;
+    }
+    let minified = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*/g, '').replace(/\s+/g, ' ').trim();
+    this.editor.setValue(minified);
+    this.showToast('Code minified!', 'success');
+  },
+
+  addComments() {
+    const code = this.editor.getValue();
+    const lines = code.split('\n');
+    let commented = [];
+    lines.forEach((line) => {
+      const trimmed = line.trim();
+      if (/function\s+\w+|class\s+\w+/.test(trimmed)) {
+        const name = trimmed.match(/(?:function|class)\s+(\w+)/)?.[1] || 'item';
+        commented.push('/**');
+        commented.push(' * ' + name + ' - Auto-generated documentation');
+        commented.push(' * @description Add your description here');
+        commented.push(' */');
+      }
+      commented.push(line);
+    });
+    this.editor.setValue(commented.join('\n'));
+    this.showToast('Documentation added!', 'success');
+  },
+
+  removeComments() {
+    const code = this.editor.getValue();
+    const cleaned = code.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\n/gm, '');
+    this.editor.setValue(cleaned);
+    this.showToast('Comments removed!', 'success');
+  },
+
+  sortLines() {
+    const code = this.editor.getValue();
+    this.editor.setValue(code.split('\n').sort().join('\n'));
+    this.showToast('Lines sorted!', 'success');
+  },
+
+  removeDuplicates() {
+    const code = this.editor.getValue();
+    const lines = code.split('\n');
+    const seen = new Set();
+    const unique = lines.filter(line => {
+      const trimmed = line.trim();
+      if (!trimmed || seen.has(trimmed)) return false;
+      seen.add(trimmed);
+      return true;
+    });
+    this.editor.setValue(unique.join('\n'));
+    this.showToast('Duplicates removed!', 'success');
+  },
+
+  toUpperCase() {
+    const selection = this.editor.getSelection();
+    const model = this.editor.getModel();
+    if (!selection.isEmpty()) {
+      const text = model.getValueInRange(selection);
+      this.editor.executeEdits('', [{ range: selection, text: text.toUpperCase() }]);
+    } else {
+      this.editor.setValue(this.editor.getValue().toUpperCase());
+    }
+  },
+
+  toLowerCase() {
+    const selection = this.editor.getSelection();
+    const model = this.editor.getModel();
+    if (!selection.isEmpty()) {
+      const text = model.getValueInRange(selection);
+      this.editor.executeEdits('', [{ range: selection, text: text.toLowerCase() }]);
+    } else {
+      this.editor.setValue(this.editor.getValue().toLowerCase());
+    }
+  },
+
+  reverseText() {
+    const selection = this.editor.getSelection();
+    const model = this.editor.getModel();
+    if (!selection.isEmpty()) {
+      const text = model.getValueInRange(selection);
+      this.editor.executeEdits('', [{ range: selection, text: text.split('').reverse().join('') }]);
+    } else {
+      this.editor.setValue(this.editor.getValue().split('').reverse().join(''));
+    }
+  },
+
+  escapeString() {
+    this.editor.setValue(JSON.stringify(this.editor.getValue()));
+    this.showToast('String escaped!', 'success');
+  },
+
+  unescapeString() {
+    try {
+      this.editor.setValue(JSON.parse(this.editor.getValue()));
+      this.showToast('String unescaped!', 'success');
+    } catch (e) { this.showToast('Not a valid escaped string', 'error'); }
+  },
+
+  extractUrls() {
+    const code = this.editor.getValue();
+    const urls = code.match(/https?:\/\/[^\s"<>]+/g) || [];
+    if (urls.length === 0) { this.showToast('No URLs found', 'error'); return; }
+    this.showModal('Extracted URLs',
+      '<div style="font-family:monospace;font-size:12px">' + urls.map(u => '<div style="padding:4px 0;color:var(--accent-primary)">' + u + '</div>').join('') + '</div>' +
+      '<button class="btn btn-primary" style="margin-top:12px" onclick="app.copyToClipboard(\'' + urls.join('\n').replace(/'/g, "\\'") + '\')">Copy All</button>'
+    );
+  },
+
+  runCode() {
+    const code = this.editor.getValue();
+    const lang = this.files[this.currentFile].language;
+    if (lang === 'html') this.showPreview(code);
+    else if (lang === 'javascript' || lang === 'typescript') this.runJavaScript(code);
+    else if (lang === 'markdown') this.showMarkdownPreview(code);
+    else this.showToast('Run not supported for this language', 'error');
+  },
+
+  runJavaScript(code) {
+    this.consoleLogs = [];
+    this.toggleConsole(true);
+    const originalLog = console.log, originalError = console.error, originalWarn = console.warn, originalInfo = console.info;
+    const addLog = (type, args) => {
+      const msg = args.map(a => typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)).join(' ');
+      this.consoleLogs.push({ type, msg });
+      this.updateConsole();
+    };
+    console.log = (...args) => addLog('log', args);
+    console.error = (...args) => addLog('error', args);
+    console.warn = (...args) => addLog('warn', args);
+    console.info = (...args) => addLog('info', args);
+    try {
+      const result = eval(code);
+      if (result !== undefined) console.log('Return value:', result);
+      this.showToast('Code executed successfully!', 'success');
+    } catch (e) {
+      console.error('Runtime Error:', e.message);
+      this.showToast('Runtime error: ' + e.message, 'error');
+    } finally {
+      console.log = originalLog; console.error = originalError; console.warn = originalWarn; console.info = originalInfo;
+    }
+  },
+
+  showPreview(html) {
+    document.getElementById('previewFrame').srcdoc = html;
+    document.getElementById('editorPanel').style.display = 'none';
+    document.getElementById('previewPanel').classList.add('active');
+    this.showToast('Preview loaded!', 'success');
+  },
+
+  refreshPreview() {
+    document.getElementById('previewFrame').srcdoc = this.editor.getValue();
+  },
+
+  openPreviewNewTab() {
+    const blob = new Blob([this.editor.getValue()], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    window.open(url, '_blank');
+  },
+
+  showMarkdownPreview(md) {
+    if (typeof marked !== 'undefined') {
+      const html = marked.parse(md);
+      const sanitized = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(html) : html;
+      this.showPreview('<style>body{font-family:system-ui,sans-serif;max-width:800px;margin:40px auto;padding:20px;line-height:1.6}</style>' + sanitized);
+    }
+  },
+
+  toggleConsole(force) {
+    const panel = document.getElementById('consolePanel');
+    if (force === true) panel.classList.add('active');
+    else if (force === false) panel.classList.remove('active');
+    else panel.classList.toggle('active');
+  },
+
+  updateConsole() {
+    const output = document.getElementById('consoleOutput');
+    output.innerHTML = this.consoleLogs.map(log =>
+      '<div class="console-line ' + log.type + '"><span style="color:var(--text-muted);margin-right:8px">[' + log.type.toUpperCase() + ']</span>' + log.msg + '</div>'
+    ).join('');
+    output.scrollTop = output.scrollHeight;
+  },
+
+  clearConsole() {
+    this.consoleLogs = [];
+    document.getElementById('consoleOutput').innerHTML = '';
+  },
+
+  switchTool(tool) {
+    const titles = {
+      editor: ['Smart Editor', 'Advanced multi-language code editor with real-time analysis'],
+      analyzer: ['Code Analyzer', 'Deep static analysis with 50+ checks'],
+      fixer: ['Auto Fixer', 'One-click fix for detected issues'],
+      formatter: ['Code Formatter', 'Beautify and minify your code'],
+      preview: ['Live Preview', 'Real-time HTML/CSS/JS preview'],
+      htmljsx: ['HTML ↔ JSX', 'Convert between HTML and JSX'],
+      cssjs: ['CSS ↔ JS', 'Convert CSS to JS objects and back'],
+      jsonyaml: ['JSON ↔ YAML', 'Convert between JSON and YAML'],
+      csvjson: ['CSV ↔ JSON', 'Convert between CSV and JSON'],
+      password: ['Password Generator', 'Generate secure passwords'],
+      qr: ['QR Code Generator', 'Generate QR codes from text'],
+      lorem: ['Lorem Ipsum', 'Generate placeholder text'],
+      hash: ['Hash Generator', 'Generate MD5, SHA1, SHA256 hashes'],
+      regex: ['Regex Tester', 'Test and validate regular expressions'],
+      base64: ['Base64', 'Encode and decode Base64'],
+      jwt: ['JWT Decoder', 'Decode JWT tokens'],
+      diff: ['Diff Compare', 'Compare two code snippets'],
+      security: ['Security Scan', 'Scan for vulnerabilities'],
+      seo: ['SEO Analyzer', 'Analyze HTML for SEO'],
+      a11y: ['Accessibility', 'Check accessibility compliance']
+    };
+    const info = titles[tool] || ['Tool', 'Description'];
+    document.getElementById('pageTitle').textContent = info[0];
+    document.getElementById('pageDesc').textContent = info[1];
+    if (tool === 'htmljsx') this.showHTMLJSXConverter();
+    else if (tool === 'cssjs') this.showCSSJSConverter();
+    else if (tool === 'jsonyaml') this.showJSONYAMLConverter();
+    else if (tool === 'csvjson') this.showCSVJSONConverter();
+    else if (tool === 'password') this.showPasswordGenerator();
+    else if (tool === 'qr') this.showQRGenerator();
+    else if (tool === 'lorem') this.showLoremGenerator();
+    else if (tool === 'hash') this.showHashGenerator();
+    else if (tool === 'regex') this.showRegexTester();
+    else if (tool === 'base64') this.showBase64Tool();
+    else if (tool === 'jwt') this.showJWTDecoder();
+    else if (tool === 'diff') this.showDiffTool();
+    else if (tool === 'security') { this.switchPanel('analysis'); this.analyzeCode(); }
+    else if (tool === 'seo') { this.switchPanel('analysis'); this.analyzeCode(); }
+    else if (tool === 'a11y') { this.switchPanel('analysis'); this.analyzeCode(); }
+    else if (tool === 'preview') this.runCode();
+    else if (tool === 'analyzer') this.switchPanel('analysis');
+    else if (tool === 'fixer') this.switchPanel('issues');
+    else if (tool === 'formatter') this.switchPanel('tools');
+  },
+
+  showHTMLJSXConverter() {
+    this.showModal('HTML ↔ JSX Converter',
+      '<div class="input-group"><label class="input-label">Input</label><textarea class="input-field" id="convInput" rows="6" placeholder="Paste HTML or JSX here..."></textarea></div>' +
+      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.convertHTMLtoJSX()">HTML → JSX</button><button class="btn btn-primary" onclick="app.convertJSXtoHTML()">JSX → HTML</button></div>' +
+      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="convOutput" rows="6" readonly></textarea></div>'
+    );
+  },
+
+  convertHTMLtoJSX() {
+    let html = document.getElementById('convInput').value;
+    html = html.replace(/class=/g, 'className=').replace(/for=/g, 'htmlFor=')
+      .replace(/\bstyle="([^"]*)"/g, function(m, styles) {
+        const obj = {};
+        styles.split(';').forEach(function(s) { const p = s.split(':'); if (p[0] && p[1]) obj[p[0].trim()] = p[1].trim(); });
+        return 'style={' + JSON.stringify(obj).replace(/"/g, "'") + '}';
+      })
+      .replace(/\b(\w+)-(\w+)=/g, '$1$2=')
+      .replace(/<!--[\s\S]*?-->/g, '{/* $& */}');
+    document.getElementById('convOutput').value = html;
+  },
+
+  convertJSXtoHTML() {
+    let jsx = document.getElementById('convInput').value;
+    jsx = jsx.replace(/className=/g, 'class=').replace(/htmlFor=/g, 'for=')
+      .replace(/\{\/\*\s*([\s\S]*?)\s*\*\/\}/g, '<!--$1-->')
+      .replace(/style=\{\{([^}]+)\}\}/g, function(m, obj) {
+        try {
+          const parsed = new Function('return ' + obj.replace(/'/g, '"'))();
+          const styles = Object.entries(parsed).map(function([k, v]) { return k.replace(/[A-Z]/g, function(m) { return '-' + m.toLowerCase(); }) + ':' + v; }).join(';');
+          return 'style="' + styles + '"';
+        } catch(e) { return m; }
+      });
+    document.getElementById('convOutput').value = jsx;
+  },
+
+  showCSSJSConverter() {
+    this.showModal('CSS ↔ JS Converter',
+      '<div class="input-group"><label class="input-label">Input</label><textarea class="input-field" id="cssInput" rows="6" placeholder="Paste CSS here..."></textarea></div>' +
+      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.convertCSStoJS()">CSS → JS</button><button class="btn btn-primary" onclick="app.convertJStoCSS()">JS → CSS</button></div>' +
+      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="cssOutput" rows="6" readonly></textarea></div>'
+    );
+  },
+
+  convertCSStoJS() {
+    const css = document.getElementById('cssInput').value;
+    const lines = css.split('\n');
+    let result = 'const styles = {\n';
+    lines.forEach(function(line) {
+      const trimmed = line.trim();
+      if (trimmed.endsWith('{')) {
+        const sel = trimmed.replace(/[.{#]/, '').replace(' {', '');
+        result += '  ' + sel + ': {\n';
+      } else if (trimmed.includes(':') && !trimmed.endsWith('{')) {
+        const parts = trimmed.split(':');
+        const jsProp = parts[0].trim().replace(/-([a-z])/g, function(m, l) { return l.toUpperCase(); });
+        result += '    ' + jsProp + ': \'' + parts[1].replace(';', '').trim() + '\',\n';
+      } else if (trimmed === '}') {
+        result += '  },\n';
+      }
+    });
+    result += '};';
+    document.getElementById('cssOutput').value = result;
+  },
+
+  convertJStoCSS() {
+    const js = document.getElementById('cssInput').value;
+    try {
+      const obj = new Function('return ' + js.replace(/const\s+\w+\s*=\s*/, '').replace(/;\s*$/, ''))();
+      let css = '';
+      for (const selector in obj) {
+        css += '.' + selector + ' {\n';
+        for (const prop in obj[selector]) {
+          const cssProp = prop.replace(/[A-Z]/g, function(m) { return '-' + m.toLowerCase(); });
+          css += '  ' + cssProp + ': ' + obj[selector][prop] + ';\n';
+        }
+        css += '}\n\n';
+      }
+      document.getElementById('cssOutput').value = css;
+    } catch (e) { document.getElementById('cssOutput').value = 'Error: ' + e.message; }
+  },
+
+  showJSONYAMLConverter() {
+    this.showModal('JSON ↔ YAML Converter',
+      '<div class="input-group"><label class="input-label">Input</label><textarea class="input-field" id="jsonyamlInput" rows="6" placeholder="Paste JSON or YAML..."></textarea></div>' +
+      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.convertJSONtoYAML()">JSON → YAML</button><button class="btn btn-primary" onclick="app.convertYAMLtoJSON()">YAML → JSON</button></div>' +
+      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="jsonyamlOutput" rows="6" readonly></textarea></div>'
+    );
+  },
+
+  convertJSONtoYAML() {
+    try {
+      const obj = JSON.parse(document.getElementById('jsonyamlInput').value);
+      document.getElementById('jsonyamlOutput').value = this.toYAML(obj);
+    } catch (e) { document.getElementById('jsonyamlOutput').value = 'Invalid JSON: ' + e.message; }
+  },
+
+  convertYAMLtoJSON() {
+    try {
+      const obj = this.fromYAML(document.getElementById('jsonyamlInput').value);
+      document.getElementById('jsonyamlOutput').value = JSON.stringify(obj, null, 2);
+    } catch (e) { document.getElementById('jsonyamlOutput').value = 'Invalid YAML: ' + e.message; }
+  },
+
+  toYAML(obj, indent) {
+    indent = indent || 0;
+    const spaces = '  '.repeat(indent);
+    if (obj === null) return 'null';
+    if (typeof obj === 'string') return obj.includes(':') ? '"' + obj + '"' : obj;
+    if (typeof obj === 'number' || typeof obj === 'boolean') return String(obj);
+    if (Array.isArray(obj)) {
+      return obj.map(function(item) { return spaces + '- ' + this.toYAML(item, indent + 1).trim(); }, this).join('\n');
+    }
+    return Object.keys(obj).map(function(k) {
+      const v = obj[k];
+      if (typeof v === 'object' && v !== null) return spaces + k + ':\n' + this.toYAML(v, indent + 1);
+      return spaces + k + ': ' + this.toYAML(v, 0);
+    }, this).join('\n');
+  },
+
+  fromYAML(yaml) {
+    const lines = yaml.split('\n').filter(function(l) { return l.trim(); });
+    const result = {};
+    const stack = [{ obj: result, indent: -1 }];
+    lines.forEach(function(line) {
+      const indent = line.search(/\S/);
+      const trimmed = line.trim();
+      if (trimmed.startsWith('- ')) {
+        const val = trimmed.substring(2);
+        const parent = stack[stack.length - 1].obj;
+        if (!Array.isArray(parent)) { /* handle array start */ }
+        try { parent.push(JSON.parse(val)); } catch { parent.push(val); }
+      } else if (trimmed.includes(':')) {
+        const colonIdx = trimmed.indexOf(':');
+        const key = trimmed.substring(0, colonIdx).trim();
+        const val = trimmed.substring(colonIdx + 1).trim();
+        while (stack.length > 1 && stack[stack.length - 1].indent >= indent) stack.pop();
+        const parent = stack[stack.length - 1].obj;
+        if (!val) { parent[key] = {}; stack.push({ obj: parent[key], indent: indent }); }
+        else { try { parent[key] = JSON.parse(val); } catch { parent[key] = val; } }
+      }
+    });
+    return result;
+  },
+
+  showCSVJSONConverter() {
+    this.showModal('CSV ↔ JSON Converter',
+      '<div class="input-group"><label class="input-label">Input</label><textarea class="input-field" id="csvInput" rows="6" placeholder="Paste CSV or JSON..."></textarea></div>' +
+      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.convertCSVtoJSON()">CSV → JSON</button><button class="btn btn-primary" onclick="app.convertJSONtoCSV()">JSON → CSV</button></div>' +
+      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="csvOutput" rows="6" readonly></textarea></div>'
+    );
+  },
+
+  convertCSVtoJSON() {
+    const csv = document.getElementById('csvInput').value.trim();
+    const lines = csv.split('\n');
+    const headers = lines[0].split(',').map(function(h) { return h.trim(); });
+    const result = [];
+    for (let i = 1; i < lines.length; i++) {
+      const values = lines[i].split(',').map(function(v) { return v.trim(); });
+      const obj = {};
+      headers.forEach(function(h, idx) {
+        let val = values[idx] || '';
+        if (!isNaN(val) && val !== '') val = Number(val);
+        else if (val === 'true') val = true;
+        else if (val === 'false') val = false;
+        obj[h] = val;
+      });
+      result.push(obj);
+    }
+    document.getElementById('csvOutput').value = JSON.stringify(result, null, 2);
+  },
+
+  convertJSONtoCSV() {
+    try {
+      const data = JSON.parse(document.getElementById('csvInput').value);
+      if (!Array.isArray(data) || data.length === 0) throw new Error('JSON must be an array of objects');
+      const headers = Object.keys(data[0]);
+      let csv = headers.join(',') + '\n';
+      data.forEach(function(row) {
+        csv += headers.map(function(h) {
+          const val = row[h];
+          if (val === null || val === undefined) return '';
+          const str = String(val);
+          if (str.includes(',') || str.includes('"')) return '"' + str.replace(/"/g, '""') + '"';
+          return str;
+        }).join(',') + '\n';
+      });
+      document.getElementById('csvOutput').value = csv;
+    } catch (e) { document.getElementById('csvOutput').value = 'Error: ' + e.message; }
+  },
+
+
+  showPasswordGenerator() {
+    this.showModal('Password Generator',
+      '<div class="input-group"><label class="input-label">Length: <span id="passLen">16</span></label>' +
+      '<input type="range" class="input-field" id="passLength" min="8" max="64" value="16" oninput="document.getElementById(\'passLen\').textContent=this.value"></div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">' +
+      '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><input type="checkbox" id="passUpper" checked> Uppercase</label>' +
+      '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><input type="checkbox" id="passLower" checked> Lowercase</label>' +
+      '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><input type="checkbox" id="passNumbers" checked> Numbers</label>' +
+      '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><input type="checkbox" id="passSymbols" checked> Symbols</label></div>' +
+      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.generatePassword()">Generate Password</button>' +
+      '<div class="input-group"><label class="input-label">Generated Password</label>' +
+      '<div style="display:flex;gap:8px"><input type="text" class="input-field" id="passResult" readonly style="flex:1;font-family:monospace">' +
+      '<button class="btn" onclick="app.copyToClipboard(document.getElementById(\'passResult\').value)">Copy</button></div></div>' +
+      '<div id="passStrength" style="margin-top:10px;font-size:12px;font-weight:600"></div>'
+    );
+  },
+
+  generatePassword() {
+    const length = parseInt(document.getElementById('passLength').value);
+    const useUpper = document.getElementById('passUpper').checked;
+    const useLower = document.getElementById('passLower').checked;
+    const useNumbers = document.getElementById('passNumbers').checked;
+    const useSymbols = document.getElementById('passSymbols').checked;
+    let chars = '';
+    if (useUpper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    if (useLower) chars += 'abcdefghijklmnopqrstuvwxyz';
+    if (useNumbers) chars += '0123456789';
+    if (useSymbols) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+    if (!chars) { document.getElementById('passResult').value = 'Select at least one option'; return; }
+    let password = '';
+    const array = new Uint32Array(length);
+    crypto.getRandomValues(array);
+    for (let i = 0; i < length; i++) password += chars[array[i] % chars.length];
+    document.getElementById('passResult').value = password;
+    let strength = 0;
+    if (length >= 12) strength++;
+    if (length >= 16) strength++;
+    if (useUpper && useLower) strength++;
+    if (useNumbers) strength++;
+    if (useSymbols) strength++;
+    const labels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
+    const colors = ['#ef4444', '#f59e0b', '#f59e0b', '#10b981', '#10b981', '#00d4ff'];
+    document.getElementById('passStrength').innerHTML = 'Strength: <span style="color:' + colors[strength] + '">' + labels[strength] + '</span>';
+  },
+
+  showQRGenerator() {
+    this.showModal('QR Code Generator',
+      '<div class="input-group"><label class="input-label">Text / URL</label><input type="text" class="input-field" id="qrInput" placeholder="Enter text or URL..."></div>' +
+      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.generateQR()">Generate QR Code</button>' +
+      '<div id="qrOutput" style="text-align:center;padding:20px"></div>'
+    );
+  },
+
+  generateQR() {
+    const text = document.getElementById('qrInput').value;
+    if (!text) { this.showToast('Enter text first', 'error'); return; }
+    const container = document.getElementById('qrOutput');
+    container.innerHTML = '';
+    new QRCode(container, { text: text, width: 200, height: 200, colorDark: '#00d4ff', colorLight: '#00000000' });
+  },
+
+  showLoremGenerator() {
+    this.showModal('Lorem Ipsum Generator',
+      '<div class="input-group"><label class="input-label">Paragraphs: <span id="loremCount">3</span></label>' +
+      '<input type="range" class="input-field" id="loremNum" min="1" max="10" value="3" oninput="document.getElementById(\'loremCount\').textContent=this.value"></div>' +
+      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.generateLorem()">Generate</button>' +
+      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="loremOutput" rows="8" readonly></textarea></div>' +
+      '<button class="btn" onclick="app.copyToClipboard(document.getElementById(\'loremOutput\').value)">Copy</button>'
+    );
+  },
+
+  generateLorem() {
+    const count = parseInt(document.getElementById('loremNum').value);
+    const words = ['lorem','ipsum','dolor','sit','amet','consectetur','adipiscing','elit','sed','do','eiusmod','tempor','incididunt','ut','labore','et','dolore','magna','aliqua','ut','enim','ad','minim','veniam','quis','nostrud','exercitation','ullamco','laboris','nisi','ut','aliquip','ex','ea','commodo','consequat','duis','aute','irure','dolor','in','reprehenderit','in','voluptate','velit','esse','cillum','dolore','eu','fugiat','nulla','pariatur','excepteur','sint','occaecat','cupidatat','non','proident','sunt','in','culpa','qui','officia','deserunt','mollit','anim','id','est','laborum'];
+    let result = '';
+    for (let i = 0; i < count; i++) {
+      let para = '';
+      for (let j = 0; j < 50; j++) para += words[Math.floor(Math.random() * words.length)] + ' ';
+      result += para.trim() + '.\n\n';
+    }
+    document.getElementById('loremOutput').value = result.trim();
+  },
+
+  showHashGenerator() {
+    this.showModal('Hash Generator',
+      '<div class="input-group"><label class="input-label">Input Text</label><textarea class="input-field" id="hashInput" rows="3" placeholder="Enter text to hash..."></textarea></div>' +
+      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.generateHash(\'md5\')">MD5</button>' +
+      '<button class="btn btn-primary" onclick="app.generateHash(\'sha1\')">SHA1</button>' +
+      '<button class="btn btn-primary" onclick="app.generateHash(\'sha256\')">SHA256</button></div>' +
+      '<div class="input-group"><label class="input-label">Hash Output</label><div class="input-field" id="hashOutput" style="font-family:monospace;word-break:break-all"></div></div>'
+    );
+  },
+
+  generateHash(algo) {
+    const text = document.getElementById('hashInput').value;
+    if (!text) { this.showToast('Enter text first', 'error'); return; }
+    let hash;
+    if (algo === 'md5') hash = CryptoJS.MD5(text).toString();
+    else if (algo === 'sha1') hash = CryptoJS.SHA1(text).toString();
+    else hash = CryptoJS.SHA256(text).toString();
+    document.getElementById('hashOutput').textContent = hash;
+  },
+
+  showRegexTester() {
+    this.showModal('Regex Tester',
+      '<div class="input-group"><label class="input-label">Pattern</label><input type="text" class="input-field" id="regexPattern" placeholder="Enter regex pattern..."></div>' +
+      '<div class="input-group"><label class="input-label">Flags (e.g. gi)</label><input type="text" class="input-field" id="regexFlags" value="g" placeholder="flags"></div>' +
+      '<div class="input-group"><label class="input-label">Test String</label><textarea class="input-field" id="regexText" rows="4" placeholder="Enter test string..."></textarea></div>' +
+      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.testRegex()">Test Regex</button>' +
+      '<div id="regexResult" style="font-size:12px"></div>'
+    );
+  },
+
+  testRegex() {
+    const pattern = document.getElementById('regexPattern').value;
+    const flags = document.getElementById('regexFlags').value;
+    const text = document.getElementById('regexText').value;
+    const resultDiv = document.getElementById('regexResult');
+    try {
+      const regex = new RegExp(pattern, flags);
+      const matches = text.match(regex);
+      if (matches) {
+        resultDiv.innerHTML = '<div style="color:var(--accent-success);margin-bottom:8px">Match found! (' + matches.length + ' matches)</div>' +
+          matches.map((m, i) => '<div style="padding:4px;background:var(--bg-primary);border-radius:4px;margin-bottom:4px;font-family:monospace">' + (i+1) + '. ' + m + '</div>').join('');
+      } else {
+        resultDiv.innerHTML = '<div style="color:var(--accent-warning)">No matches found</div>';
+      }
+    } catch (e) {
+      resultDiv.innerHTML = '<div style="color:var(--accent-danger)">Invalid regex: ' + e.message + '</div>';
+    }
+  },
+
+  showBase64Tool() {
+    this.showModal('Base64 Encoder/Decoder',
+      '<div class="input-group"><label class="input-label">Input</label><textarea class="input-field" id="b64Input" rows="4" placeholder="Enter text..."></textarea></div>' +
+      '<div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn btn-primary" onclick="app.encodeBase64()">Encode</button>' +
+      '<button class="btn btn-primary" onclick="app.decodeBase64()">Decode</button></div>' +
+      '<div class="input-group"><label class="input-label">Output</label><textarea class="input-field" id="b64Output" rows="4" readonly></textarea></div>' +
+      '<button class="btn" onclick="app.copyToClipboard(document.getElementById(\'b64Output\').value)">Copy</button>'
+    );
+  },
+
+  encodeBase64() {
+    const text = document.getElementById('b64Input').value;
+    document.getElementById('b64Output').value = btoa(unescape(encodeURIComponent(text)));
+  },
+
+  decodeBase64() {
+    try {
+      const text = document.getElementById('b64Input').value;
+      document.getElementById('b64Output').value = decodeURIComponent(escape(atob(text)));
+    } catch (e) { this.showToast('Invalid Base64', 'error'); }
+  },
+
+  showJWTDecoder() {
+    this.showModal('JWT Decoder',
+      '<div class="input-group"><label class="input-label">JWT Token</label><textarea class="input-field" id="jwtInput" rows="3" placeholder="Paste JWT token..."></textarea></div>' +
+      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.decodeJWT()">Decode</button>' +
+      '<div id="jwtOutput" style="font-family:monospace;font-size:12px"></div>'
+    );
+  },
+
+  decodeJWT() {
+    const token = document.getElementById('jwtInput').value.trim();
+    const output = document.getElementById('jwtOutput');
+    try {
+      const parts = token.split('.');
+      if (parts.length !== 3) throw new Error('Invalid JWT format');
+      const header = JSON.parse(atob(parts[0].replace(/-/g, '+').replace(/_/g, '/')));
+      const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+      output.innerHTML = '<div style="margin-bottom:12px"><strong style="color:var(--accent-primary)">HEADER:</strong><pre style="background:var(--bg-primary);padding:8px;border-radius:6px;margin-top:4px">' + JSON.stringify(header, null, 2) + '</pre></div>' +
+        '<div><strong style="color:var(--accent-primary)">PAYLOAD:</strong><pre style="background:var(--bg-primary);padding:8px;border-radius:6px;margin-top:4px">' + JSON.stringify(payload, null, 2) + '</pre></div>';
+    } catch (e) {
+      output.innerHTML = '<div style="color:var(--accent-danger)">Error: ' + e.message + '</div>';
+    }
+  },
+
+  showDiffTool() {
+    this.showModal('Diff Compare Tool',
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">' +
+      '<div class="input-group"><label class="input-label">Original</label><textarea class="input-field" id="diffOriginal" rows="6" placeholder="Original code..."></textarea></div>' +
+      '<div class="input-group"><label class="input-label">Modified</label><textarea class="input-field" id="diffModified" rows="6" placeholder="Modified code..."></textarea></div></div>' +
+      '<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="app.compareDiff()">Compare</button>' +
+      '<div id="diffResult" class="diff-container" style="max-height:300px;overflow-y:auto"></div>'
+    );
+  },
+
+  compareDiff() {
+    const original = document.getElementById('diffOriginal').value.split('\n');
+    const modified = document.getElementById('diffModified').value.split('\n');
+    const result = document.getElementById('diffResult');
+    let html = '';
+    let o = 0, m = 0;
+    while (o < original.length || m < modified.length) {
+      if (o >= original.length) {
+        html += '<div class="diff-line add"><span class="diff-line-num">+' + (m+1) + '</span>' + modified[m] + '</div>';
+        m++;
+      } else if (m >= modified.length) {
+        html += '<div class="diff-line del"><span class="diff-line-num">-' + (o+1) + '</span>' + original[o] + '</div>';
+        o++;
+      } else if (original[o] === modified[m]) {
+        html += '<div class="diff-line eq"><span class="diff-line-num">' + (o+1) + '</span>' + original[o] + '</div>';
+        o++; m++;
+      } else {
+        html += '<div class="diff-line del"><span class="diff-line-num">-' + (o+1) + '</span>' + original[o] + '</div>';
+        html += '<div class="diff-line add"><span class="diff-line-num">+' + (m+1) + '</span>' + modified[m] + '</div>';
+        o++; m++;
+      }
+    }
+    result.innerHTML = html || '<div style="color:var(--text-muted);text-align:center;padding:20px">No differences found</div>';
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => app.init());
+</script>
+</body>
+</html>
